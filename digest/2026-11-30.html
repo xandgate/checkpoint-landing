@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Ops Digest — Nov 30, 2026 — Heed</title>
+  <meta name="description" content="Agentic Ops Digest is produced for operators, builders, and reviewers of autonomous AI systems. Questions, corrections, or submissions → @xandgate_bot on Telegram." />
+  <link rel="alternate" type="application/rss+xml" title="Agentic Ops Digest" href="https://takeheed.ai/digest/rss.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg:#080808; --surface:#101010; --surface-2:#161616; --border:#1f1f1f;
+  --border-2:#2a2a2a; --text:#f0f0f0; --muted:#606060; --muted-2:#888;
+  --accent:#4ade80; --accent-dim:rgba(74,222,128,.08); --code-bg:#0c0c0c;
+  --radius:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;
+     font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:760px;margin:0 auto;padding:0 24px}
+nav{border-bottom:1px solid var(--border);background:rgba(8,8,8,.85);backdrop-filter:blur(12px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-size:1.1rem;font-weight:700;color:var(--text);text-decoration:none}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:.88rem;color:var(--muted-2);text-decoration:none}
+.nav-links a:hover{color:var(--text)}
+.label{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.1em;
+       text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.issue-date{color:var(--muted);font-size:.85rem;margin-bottom:32px;font-family:'JetBrains Mono',monospace}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+.deck{color:var(--muted-2);font-style:italic;margin-bottom:40px}
+.prose{padding:48px 0 32px}
+.prose h2{font-size:1.4rem;font-weight:700;letter-spacing:-.02em;margin:48px 0 16px;
+          padding-bottom:10px;border-bottom:1px solid var(--border)}
+.prose h3{font-size:1.1rem;font-weight:600;margin:32px 0 10px}
+.prose p{color:var(--muted-2);line-height:1.75;margin-bottom:16px}
+.prose a{color:var(--accent);text-decoration:none}
+.prose a:hover{text-decoration:underline}
+.prose ul,.prose ol{margin:0 0 16px 24px;color:var(--muted-2)}
+.prose li{margin-bottom:6px;line-height:1.7}
+.prose blockquote{border-left:3px solid var(--accent);background:var(--accent-dim);
+                  padding:14px 18px;border-radius:0 var(--radius) var(--radius) 0;
+                  margin:0 0 16px;color:var(--muted-2)}
+.prose code{font-family:'JetBrains Mono',monospace;font-size:.85em;background:var(--code-bg);
+            border:1px solid var(--border);border-radius:4px;padding:2px 6px;color:#a7f3d0}
+.prose pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);
+           padding:16px;overflow-x:auto;margin-bottom:16px}
+.prose pre code{border:none;padding:0;background:transparent}
+.prose table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:.9rem}
+.prose th{text-align:left;color:var(--text);font-weight:600;border-bottom:1px solid var(--border-2);padding:8px 12px 8px 0}
+.prose td{color:var(--muted-2);border-bottom:1px solid var(--border);padding:8px 12px 8px 0}
+.cta{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+     padding:28px;margin:24px 0 80px;display:flex;justify-content:space-between;
+     align-items:center;gap:24px;flex-wrap:wrap}
+.cta h3{font-size:1.05rem;margin-bottom:4px}
+.cta p{font-size:.85rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;font-size:.9rem;font-weight:600;
+     padding:10px 20px;border-radius:var(--radius);text-decoration:none;
+     background:var(--accent);color:#000;white-space:nowrap}
+.btn:hover{opacity:.9}
+.issue-list{list-style:none;padding:8px 0 80px}
+.issue-list li{border-bottom:1px solid var(--border);padding:20px 0;display:flex;
+               justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-list a{color:var(--text);text-decoration:none;font-weight:600;font-size:1.05rem}
+.issue-list a:hover{color:var(--accent)}
+.issue-list .meta{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.8rem}
+.hero{padding:80px 0 24px}
+.hero p{margin-top:12px;max-width:560px}
+footer{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--muted);font-size:.82rem}
+footer a{color:var(--muted-2);text-decoration:none}
+@media (max-width:640px){.cta{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<nav><div class="container nav-inner">
+  <a class="logo" href="/">heed<span>.</span></a>
+  <div class="nav-links">
+    <a href="/">Product</a>
+    <a href="/digest/">Digest</a>
+    <a href="https://takeheed.ai/#pricing">Pricing</a>
+  </div>
+</div></nav>
+<main class="container">
+
+<div class="hero">
+  <span class="label">Agentic Ops Digest</span>
+  <h1>Agentic Ops Digest — Nov 30, 2026</h1>
+  <div class="issue-date">Nov 30, 2026</div>
+  <div class="deck">Agentic Ops Digest is produced for operators, builders, and reviewers of autonomous AI systems. Questions, corrections, or submissions → @xandgate_bot on Telegram.</div>
+</div>
+<article class="prose"><h2>This Week in Agent Governance: Malware Stores, Below-the-Agent Control, and the &ldquo;Absurd&rdquo; Debate</h2>
+<p>Three things happened this week that every operator of autonomous AI agents should care about: an app-store model for agents launched with malware scanning (Calyban), a widely-discussed reckoning on where real control over coding agents lives (&ldquo;below the agent&rdquo;), and Anthropic&rsquo;s former CEO calling post-deployment governance by AI itself &ldquo;absurd&rdquo; — which is exactly what we&rsquo;ve been building at Heed.</p>
+<hr />
+<h3>1. Calyban: An App Store for Agents (With Malware Scanning)</h3>
+<p><a href="https://calyban.com/">Nov 29 · Show HN</a></p>
+<p>Calyban launched as an &ldquo;app store for your AI&rdquo; that includes automated malware checking before agents can use third-party tools. The idea is simple: instead of letting agents pull arbitrary MCP servers or tool integrations from the wild, route them through a curated marketplace with security screening.</p>
+<p><strong>Heed angle:</strong> This is a supply-chain problem dressed up as a curation problem. A curated app store only helps if the gateway enforcing it is <em>itself</em> non-bypassable — i.e., enforced at the harness level, not just in the agent prompt. Our plugin-enforced denylist runs before tool calls reach any gateway, so even a &ldquo;safe&rdquo; app store can&rsquo;t slip a harmful tool past us when critical plugins trigger.</p>
+<hr />
+<h3>2. &ldquo;Agent Control Is Moving Below the Agent&rdquo; — And It Isn&rsquo;t Pretty</h3>
+<p><a href="https://dev.to/hlinor/agent-control-is-moving-below-the-agent-and-not-all-of-it-works-for-you-2gme">Nov 28 · dev.to</a></p>
+<p>Andrei Hlinor wrote one of the clearest breakdowns yet of how control over coding agents has shifted from prompts to infrastructure layers: IDE extensions, before_tool_call hooks, contract-based policies, and middleware firewalls. The punchline: <em>&ldquo;not all of it works for you.&rdquo;</em> Most of these controls are implemented as soft agreements or editor-level suggestions — they look like governance until someone asks the model to ignore them.</p>
+<p><strong>Heed angle:</strong> Soft controls fail under pressure. Plugin-enforced governance closes the gap by operating at the harness hook level (<code>before_tool_call</code> + <code>requireApproval</code>) with typed MCP tool schemas. It doesn&rsquo;t ask the agent whether it should comply — the system architecture prevents the call from reaching execution. Grade A enforcement means we set <code>requireApproval = true</code> for critical tools, attach our HookedEvent type-safety layer, and let users see the full event stream. No persuasion required.</p>
+<hr />
+<h3>3. Amodei Calls Handing Governance to AI &ldquo;Absurd&rdquo;</h3>
+<p><a href="https://dev.to/peng_zhou_502d2d972ff7418/amodei-calls-handing-governance-to-ai-absurd-but-the-real-fight-is-over-who-gets-to-automate-what-5feg">Nov 29 · dev.to (via Axios)</a></p>
+<p>Dario Amodei told Axios last week that giving governance authority <em>to</em> AI systems themselves is absurd — meaning AI shouldn&rsquo;t police AI. The sharper question he didn&rsquo;t address: if humans won&rsquo;t do real-time oversight at scale, who does? The answer emerging from the engineering community is <strong>enforced runtime policy</strong>, not conversational guardrails or self-assessment.</p>
+<p>That&rsquo;s the wedge Heed occupies: we&rsquo;re not asking AI to govern AI. We&rsquo;re building the non-AI enforcement layer that runs below the agent harness — deterministic denylists, pre-execution gates, and structured approval workflows that don&rsquo;t depend on the model&rsquo;s willingness to cooperate.</p>
+<hr />
+<h3>4. Multi-Agent Cyberattacks Expose Cross-Border Legal Gaps</h3>
+<p><a href="https://dev.to/kserude/multi-agent-ai-cyberattacks-expose-cross-border-legal-gaps-prompting-calls-for-stricter-ai-3gab-3gab">Nov 29 · dev.to</a></p>
+<p>A multi-agent attack spanning 11 countries was reported, exposing significant gaps in liability attribution when autonomous agents act across jurisdictions. When agents operate in production — accessing cloud resources, modifying databases, communicating with external APIs — there&rsquo;s no legal framework assigning blame when they go wrong.</p>
+<p><strong>Heed angle:</strong> Flight-recording + pre-execution consent is the closest thing we have today to accountability infrastructure. Every <code>before_tool_call</code> event with its typed arguments, user ID, and policy verdict creates a forensic trail. If liability frameworks catch up, this is the kind of data they&rsquo;ll need.</p>
+<hr />
+<h3>5. Your Agent Remembers Things That Never Happened</h3>
+<p><a href="https://dev.to/kidkender/your-agent-remembers-things-that-never-happened-53bg">Nov 30 · dev.to</a></p>
+<p>Another piece on memory/hallucination in agent systems, documenting how persistent agent memory layers compound hallucinations into false confidence. What gets stored today becomes a &ldquo;fact&rdquo; tomorrow — even when the original generation was fabricated.</p>
+<p><strong>Heed angle:</strong> Memory isolation matters here. At Heed, we separate tool-call governance (our responsibility — hard gates, denylists, approvals) from agent cognition (their responsibility). Even if an agent hallucinates context, the enforcement layer still evaluates the actual tool call against the denylist independently. Bad memory doesn&rsquo;t weaken our enforcement because we don&rsquo;t feed the policy engine the agent&rsquo;s internal state.</p>
+<hr />
+<h2>Closing</h2>
+<p>The governance landscape is shifting fast this week. From curated app stores to pre-execution gates to enforcement-layer debates — the common thread is clear: <strong>prompt-level safety is insufficient.</strong> Real governance happens at the harness, at the tool call boundary, before any stochastic generation meets a deterministic effect on the world.</p>
+<p>If you&rsquo;re running agents in production and want a proven plugin-enforced approach — open-source, brownfield-compatible, starting with critical_denylist — check out <a href="https://heed.run">heed.run</a>. We&rsquo;ve got deployment docs, example configs, and a live demo.</p>
+<p><strong>What to watch next week:</strong> EU AI Act Art. 71 post-market monitoring guidance (expected soon), more details on Colorado&rsquo;s ADMT rules taking effect January 2027, and whether the multi-agent attack narrative sparks regulatory action.</p>
+<hr /></article>
+
+<div class="cta">
+  <div>
+    <h3>Get the Agentic Ops Digest weekly</h3>
+    <p>The agent-governance landscape, with the enforcement angle. No spam.</p>
+  </div>
+  <a class="btn" href="mailto:hello@takeheed.ai?subject=Subscribe%20to%20the%20Agentic%20Ops%20Digest">Subscribe</a>
+</div>
+<!-- TODO: replace mailto CTA with Buttondown/Loops embed once the list tool is chosen -->
+
+</main>
+<footer><div class="container">
+  Heed — enforced governance for AI agents · <a href="https://takeheed.ai">takeheed.ai</a> ·
+  <a href="mailto:hello@takeheed.ai">hello@takeheed.ai</a> ·
+  <a href="/digest/rss.xml">RSS</a>
+</div></footer>
+</body>
+</html>
