@@ -41,7 +41,7 @@ Heed publishes the **Agentic Ops Digest**, a weekly curated review of the AI age
 
 - Archive: https://takeheed.ai/digest/
 - RSS: https://takeheed.ai/digest/rss.xml
-- Per issue: https://takeheed.ai/digest/YYYY-MM-DD (e.g. https://takeheed.ai/digest/2026-10-12)
+- Per issue: https://takeheed.ai/digest/YYYY-MM-DD (e.g. https://takeheed.ai/digest/2026-11-30)
 
 ## Terminology
 

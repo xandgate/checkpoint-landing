@@ -5,10 +5,86 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/digest/2026-07-20",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-07-27",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-08-02",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-08-24",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-08-31",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-09-07",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-09-14",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-09-21",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-09-28",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-10-05",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-10-12",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-11-09",
+      "destination": "/digest/",
+      "permanent": false
+    },
+    {
+      "source": "/digest/2026-11-16",
+      "destination": "/digest/",
+      "permanent": false
     }
   ]
 }
