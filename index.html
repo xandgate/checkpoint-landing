@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXQ278R83J"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-PXQ278R83J');</script>
-<title>Heed: AI that asks before it acts</title>
-<meta name="description" content="Heed lets an AI assistant handle your business's busywork, like invoice reminders, small refunds and bookings, and checks with you before anything that costs money or goes out in your name.">
-<meta property="og:title" content="Heed: AI that asks before it acts">
-<meta property="og:description" content="Let AI handle the busywork. Nothing that costs money or goes out in your name happens without your OK.">
+<title>Heed: see every agent's route, fix wrong turns, keep signed proof</title>
+<meta name="description" content="Heed turns your AI agents' tool calls into a living transit map. Spot wrong turns and what they cost, fix them with a backtested rule at the station, and keep signed, verifiable proof of every human sign-off.">
+<meta property="og:title" content="Heed: every agent run, on one map">
+<meta property="og:description" content="See how your agents actually work. Fix wrong turns at the station. Keep signed proof of every human sign-off.">
 <meta property="og:url" content="https://takeheed.ai">
 <meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Heed","url":"https://takeheed.ai","email":"hello@takeheed.ai","parentOrganization":{"@type":"Organization","name":"Develop Digitally Limited","url":"https://developdigitally.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Heed","applicationCategory":"DeveloperApplication","url":"https://takeheed.ai","description":"Agent oversight: a transit-map view of AI agent runs, station-level rules with backtesting, and signed, verifiable records of human sign-off.","provider":{"@type":"Organization","name":"Develop Digitally Limited","url":"https://developdigitally.com","email":"hello@takeheed.ai"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -26,11 +26,12 @@
     <a class="wordmark" href="#top" aria-label="Heed, home"><span class="wordmark__dot" aria-hidden="true"></span>Heed</a>
     <nav class="nav__links" aria-label="Main">
       <a href="#how">How it works</a>
-      <a href="#morning">Your morning</a>
-      <a href="#trust">Why trust it</a>
-      <a href="/digest/">Digest</a>
+      <a href="#proof">Proof</a>
+      <a href="#plans">Plans</a>
+      <a href="/demo">Demo</a>
     </nav>
     <div class="nav__end">
+      <a class="nav__login" href="/digest/">Digest</a>
       <a class="btn btn--sm" href="#call">Book a call</a>
     </div>
   </div>
@@ -45,33 +46,52 @@
   </div>
   <div class="container hero__grid">
     <div class="hero__text">
-      <h1 id="hero-head">AI that asks before it acts.</h1>
-      <p class="lead">Let an assistant handle the busywork. Nothing that costs money or goes out in your name happens without your OK.</p>
+      <h1 id="hero-head">Every agent run, on one map.</h1>
+      <p class="lead">See how your agents really work and what it costs. Fix wrong turns at the station. Keep signed proof of every human sign-off.</p>
       <div class="hero__acts">
-        <a class="btn" href="mailto:hello@takeheed.ai?subject=Heed%20call" data-cta="hero">Book a 20-minute call</a>
-        <a class="btn btn--fog" href="#how">See how it works</a>
+        <a class="btn" href="/demo" data-cta="hero-demo">Explore the live demo</a>
+        <a class="btn btn--fog" href="#call" data-cta="hero-call">Book a call</a>
       </div>
-      <p class="hero__fine">No tech skills needed. You approve from your phone.</p>
+      <p class="hero__fine">Built on the Heed plugin for Claude Code, Cursor, Codex and Hermes.</p>
     </div>
 
-    <div class="glass run" aria-label="This morning's plan, sample: 39 tasks, 38 follow your rules, one supplier order of 1,180 dollars waits for you">
+    <div class="glass run tmap" aria-label="A transit map of support agents in November, sample: refunds, escalations, store credit and a policy-research sub-agent. The Issue refund station has 14 flagged runs.">
       <div class="run__head">
         <div>
-          <p class="run__title">This morning’s plan</p>
-          <p class="run__meta">Friday 4 December, ready at <span class="num">9:02</span> am</p>
+          <p class="run__title">Support agents, November</p>
+          <p class="run__meta"><span class="num">9,183</span> runs · est. <span class="num">$4,210</span></p>
         </div>
-        <p class="chip"><span class="chip__dot" aria-hidden="true"></span><span class="num">39</span> tasks</p>
+        <p class="chip"><span class="chip__dot" aria-hidden="true"></span><span class="num">1</span> rule to review</p>
       </div>
-      <ul class="accts">
-        <li class="acct" style="--d:0"><span class="acct__mark" aria-hidden="true">I</span><span class="acct__name">Overdue invoice reminders<span class="acct__sub"><span class="num">12</span> polite emails</span></span><span class="acct__state is-ok">Your rules</span><span class="acct__bal num">6,240<span class="c">.00</span></span></li>
-        <li class="acct" style="--d:1"><span class="acct__mark" aria-hidden="true">B</span><span class="acct__name">Appointment confirmations<span class="acct__sub"><span class="num">21</span> texts and emails</span></span><span class="acct__state is-ok">Your rules</span><span class="acct__bal num c">no cost</span></li>
-        <li class="acct" style="--d:2"><span class="acct__mark" aria-hidden="true">R</span><span class="acct__name">Small refunds<span class="acct__sub"><span class="num">5</span> under $50 each</span></span><span class="acct__state is-ok">Your rules</span><span class="acct__bal num">162<span class="c">.00</span></span></li>
-        <li class="acct is-open" style="--d:3"><span class="acct__mark" aria-hidden="true">S</span><span class="acct__name">Supplier reorder<span class="acct__sub">40 boxes, over your $500 limit</span></span><span class="acct__state">Needs you</span><span class="acct__bal num">1,180<span class="c">.00</span></span></li>
-        <li class="acct" style="--d:4"><span class="acct__mark" aria-hidden="true">✕</span><span class="acct__name">Anything you didn’t approve<span class="acct__sub">checked every time</span></span><span class="acct__state is-ok">Stopped</span><span class="acct__bal num">0</span></li>
-      </ul>
+      <svg class="tmap__svg" viewBox="0 0 560 270" aria-hidden="true">
+        <g class="tm-lines">
+          <path id="tm-b" class="tm-line tm-dash" d="M215 150 L215 52 L345 52" style="--c:var(--tm-amber)"/>
+          <path id="tm-c" class="tm-line" d="M215 150 L265 100 L385 100 L435 150 L530 150" style="--c:var(--tm-teal)"/>
+          <path id="tm-e" class="tm-line" d="M30 158 L115 158 L165 208 L345 208" style="--c:var(--tm-violet)"/>
+          <path id="tm-r" class="tm-line" d="M30 150 L530 150" style="--c:var(--tm-coral)"/>
+        </g>
+        <g class="tm-trains" id="tm-trains"></g>
+        <g class="tm-stations">
+          <rect class="tm-int" x="22" y="140" width="16" height="26" rx="8"/><text class="tm-lbl tm-term" x="30" y="130" text-anchor="middle">Ticket</text>
+          <rect class="tm-int" x="107" y="140" width="16" height="26" rx="8"/><text class="tm-lbl" x="115" y="130" text-anchor="middle">Read order</text>
+          <circle class="tm-stn" cx="215" cy="150" r="6"/><text class="tm-lbl" x="226" y="172">Check policy</text>
+          <circle class="tm-stn" cx="215" cy="52" r="6"/><text class="tm-lbl" x="203" y="56" text-anchor="end">Search help</text>
+          <circle class="tm-stn tm-write" cx="345" cy="52" r="6"/><text class="tm-lbl" x="345" y="36" text-anchor="middle">Ask the model</text>
+          <circle class="tm-stn tm-write" cx="325" cy="100" r="6"/><text class="tm-lbl" x="325" y="86" text-anchor="middle">Store credit</text>
+          <circle class="tm-stn tm-write tm-flagged" cx="345" cy="150" r="7"/><text class="tm-lbl" x="345" y="174" text-anchor="middle">Issue refund</text>
+          <g class="tm-flag" transform="translate(354 116)"><rect width="34" height="18" rx="5"/><text x="17" y="13" text-anchor="middle">⚑ 14</text></g>
+          <circle class="tm-stn tm-write" cx="250" cy="208" r="6"/><text class="tm-lbl" x="250" y="230" text-anchor="middle">Summarize</text>
+          <circle class="tm-stn tm-write" cx="345" cy="208" r="6"/><text class="tm-lbl tm-term" x="345" y="230" text-anchor="middle">Hand to a person</text>
+          <rect class="tm-int tm-wint" x="427" y="138" width="16" height="22" rx="8"/><text class="tm-lbl" x="435" y="128" text-anchor="middle">Email</text>
+          <rect class="tm-int tm-wint" x="522" y="138" width="16" height="22" rx="8"/><text class="tm-lbl tm-term" x="530" y="128" text-anchor="middle">Close</text>
+        </g>
+      </svg>
+      <div class="tmap__key" aria-hidden="true">
+        <span><i style="--c:var(--tm-coral)"></i>Refunds</span><span><i style="--c:var(--tm-violet)"></i>Escalations</span><span><i style="--c:var(--tm-teal)"></i>Store credit</span><span><i class="dash" style="--c:var(--tm-amber)"></i>Sub-agent</span>
+      </div>
       <a class="run__flag" href="#how">
         <span class="run__flag-dot" aria-hidden="true"></span>
-        <span>A <span class="num">1,180<span class="c">.00</span></span> supplier order needs your OK</span>
+        <span>14 refunds outside the 30-day window. A rule caught all 14 in backtest.</span>
         <span class="run__flag-go">Review</span>
       </a>
     </div>
@@ -81,99 +101,108 @@
 <section class="sec tour" id="how" aria-labelledby="tour-head">
   <div class="container tour__grid">
     <div class="tour__text">
-      <h2 id="tour-head">You set the rules. It does the work.</h2>
-      <p class="lead">Think of a careful new hire who writes down the plan, follows your rules, and asks before spending your money.</p>
+      <h2 id="tour-head">From map, to rule, to proof.</h2>
+      <p class="lead">Observability tools tell you what happened. Heed helps you change what happens next, and shows who approved it.</p>
       <div class="tabs" role="tablist" aria-label="How Heed works" data-tabs>
-        <button class="tab" role="tab" type="button" id="t-plan" aria-selected="true" aria-controls="p-plan"><span class="tab__name">It writes a plan</span><span class="tab__line"><span>Before it does anything, it lists exactly what it intends to do, in plain English.</span></span></button>
-        <button class="tab" role="tab" type="button" id="t-rules" aria-selected="false" aria-controls="p-rules" tabindex="-1"><span class="tab__name">Your rules decide</span><span class="tab__line"><span>Routine jobs go ahead. Anything over your limits waits for you.</span></span></button>
-        <button class="tab" role="tab" type="button" id="t-stop" aria-selected="false" aria-controls="p-stop" tabindex="-1"><span class="tab__name">Nothing off the list</span><span class="tab__line"><span>If it tries anything you didn’t approve, it’s stopped before any money moves.</span></span></button>
-        <button class="tab" role="tab" type="button" id="t-record" aria-selected="false" aria-controls="p-record" tabindex="-1"><span class="tab__name">A record of everything</span><span class="tab__line"><span>Who said yes, to what, and when. Ready for your accountant.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-map" aria-selected="true" aria-controls="p-map"><span class="tab__name">See the map</span><span class="tab__line"><span>Every run is a train and every action a station. The common kinds of work show up as lines, with a plain summary on top.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-flag" aria-selected="false" aria-controls="p-flag" tabindex="-1"><span class="tab__name">Flag a wrong turn</span><span class="tab__line"><span>Mark a station whose moves look wrong. Heed traces where those trains came from.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-rule" aria-selected="false" aria-controls="p-rule" tabindex="-1"><span class="tab__name">Fix it at the station</span><span class="tab__line"><span>Write a small rule, replay last month through it, then turn it on. It runs before the action, every time.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-proof" aria-selected="false" aria-controls="p-proof" tabindex="-1"><span class="tab__name">Keep signed proof</span><span class="tab__line"><span>Every human sign-off becomes a signed, chained receipt that anyone can check without trusting us.</span></span></button>
       </div>
     </div>
 
     <div class="tour__stage">
-      <div class="glass pane" role="tabpanel" id="p-plan" aria-labelledby="t-plan" tabindex="0">
-        <div class="pane__head"><p class="pane__title">Today’s plan</p><p class="pane__meta"><span class="num">38</span> of <span class="num">39</span> follow your rules</p></div>
+      <div class="glass pane" role="tabpanel" id="p-map" aria-labelledby="t-map" tabindex="0">
+        <div class="pane__head"><p class="pane__title">November, in one paragraph</p><p class="pane__meta">Written from the runs</p></div>
+        <div class="story">
+          <p class="story__head"><span class="num">9,183</span> runs made <span class="num">61,240</span> tool calls, at an estimated <span class="num">$4,210</span>.</p>
+          <ul>
+            <li>Most of it was refund work: <span class="num">41%</span> of runs, <span class="num">$0.38</span> each.</li>
+            <li>The policy-research sub-agent is the costliest stop, at <span class="num">$1.20</span> a run.</li>
+            <li class="is-bad">Trouble spot: <b>Issue refund</b> paid <span class="num">14</span> refunds outside the 30-day window.</li>
+            <li class="is-bad"><span class="num">11</span> of the <span class="num">14</span> came through the sub-agent, which called them “probably fine”.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass pane" role="tabpanel" id="p-flag" aria-labelledby="t-flag" tabindex="0" hidden>
+        <div class="pane__head"><p class="pane__title">Issue refund, flagged</p><p class="pane__meta"><span class="num">14</span> runs</p></div>
         <table class="pairs">
-          <caption class="visually-hidden">Part of today's plan, sample</caption>
-          <thead><tr><th scope="col">What it plans to do</th><th scope="col" class="r">Amount</th><th scope="col"><span class="visually-hidden">OK?</span></th><th scope="col">Why</th></tr></thead>
+          <caption class="visually-hidden">Flagged refunds, sample</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col" class="r">Refund</th><th scope="col"><span class="visually-hidden">Status</span></th><th scope="col">Why it’s wrong</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Look over this week’s unpaid invoices</th><td class="num r c">n/a</td><td class="tick" aria-label="fine"></td><td>Just looking</td></tr>
-            <tr><th scope="row">Remind Example Dental about invoice 1041</th><td class="num r">640<span class="c">.00</span></td><td class="tick" aria-label="fine"></td><td>Your reminder rule</td></tr>
-            <tr><th scope="row">Refund order 2207, arrived broken</th><td class="num r">24<span class="c">.00</span></td><td class="tick" aria-label="fine"></td><td>Under $50</td></tr>
-            <tr><th scope="row">Confirm Tuesday 10 am with J. Patel</th><td class="num r c">n/a</td><td class="tick" aria-label="fine"></td><td>Your booking rule</td></tr>
-            <tr class="is-open"><th scope="row">Reorder 40 boxes from Example Supply</th><td class="num r">1,180<span class="c">.00</span></td><td class="gap" aria-label="needs you"></td><td>Over $500, asks you</td></tr>
-            <tr><th scope="row">Refund order 2215, wrong size</th><td class="num r">38<span class="c">.50</span></td><td class="tick" aria-label="fine"></td><td>Under $50</td></tr>
-            <tr><th scope="row">Remind Example Bakery about invoice 1046</th><td class="num r">215<span class="c">.00</span></td><td class="tick" aria-label="fine"></td><td>Your reminder rule</td></tr>
+            <tr class="is-open"><th scope="row"><code class="call">T-48213</code></th><td class="num r">640<span class="c">.00</span></td><td class="gap" aria-label="flagged"></td><td>Delivered <span class="num">47</span> days ago</td></tr>
+            <tr class="is-open"><th scope="row"><code class="call">T-48877</code></th><td class="num r">212<span class="c">.00</span></td><td class="gap" aria-label="flagged"></td><td>Delivered <span class="num">39</span> days ago</td></tr>
+            <tr class="is-open"><th scope="row"><code class="call">T-49102</code></th><td class="num r">95<span class="c">.50</span></td><td class="gap" aria-label="flagged"></td><td>Already refunded</td></tr>
+            <tr><th scope="row"><code class="call">T-49120</code></th><td class="num r">24<span class="c">.00</span></td><td class="tick" aria-label="fine"></td><td>Within policy</td></tr>
+            <tr><th scope="row"><code class="call">T-49131</code></th><td class="num r">48<span class="c">.50</span></td><td class="tick" aria-label="fine"></td><td>Within policy</td></tr>
           </tbody>
         </table>
+        <p class="pane__fine"><span class="num">11</span> of <span class="num">14</span> came through the policy-research sub-agent. <span class="num">3</span> came straight down the Refunds line.</p>
       </div>
 
-      <div class="glass pane" role="tabpanel" id="p-rules" aria-labelledby="t-rules" tabindex="0" hidden>
-        <div class="pane__head"><p class="pane__title">Your rules</p><p class="pane__meta">Written the way you’d say them</p></div>
-        <ul class="rules">
-          <li><span class="rule__text">Remind customers about overdue invoices, politely, once a week</span><span class="switch is-on" role="img" aria-label="On"></span></li>
-          <li><span class="rule__text">Refund broken or wrong items under <span class="num">$50</span> without asking</span><span class="switch is-on" role="img" aria-label="On"></span></li>
-          <li><span class="rule__text">Ask me before any purchase over <span class="num">$500</span></span><span class="switch is-on" role="img" aria-label="On"></span></li>
-          <li><span class="rule__text">Never email anyone who isn’t already a customer</span><span class="switch is-on" role="img" aria-label="On"></span></li>
-          <li><span class="rule__text">Orders over <span class="num">$5,000</span> need me and my bookkeeper</span><span class="switch" role="img" aria-label="Off"></span></li>
-        </ul>
-      </div>
-
-      <div class="glass pane" role="tabpanel" id="p-stop" aria-labelledby="t-stop" tabindex="0" hidden>
-        <div class="pane__head"><p class="pane__title">Stopped at <span class="num">11:40</span> am</p><p class="pane__meta">Sent to your phone</p></div>
-        <div class="sides">
-          <div class="side"><p class="side__label">You approved</p><p class="side__name">Today’s plan, <span class="num">39</span> tasks</p><p class="side__meta">You said yes at <span class="num">9:14</span> am</p><p class="side__fig num">1,342<span class="c">.00</span></p></div>
-          <div class="side"><p class="side__label">It tried</p><p class="side__name">Refund order 2207 again</p><p class="side__meta">Already refunded this morning</p><p class="side__fig num">24<span class="c">.00</span></p></div>
-        </div>
-        <div class="diff"><p>Stopped before any money moved</p><p class="diff__fig num">24<span class="c">.00</span></p></div>
-        <div class="pane__acts"><button class="btn btn--sm" type="button">Keep it stopped</button><button class="btn btn--ghost btn--sm" type="button">Allow it anyway</button></div>
-        <p class="pane__fine">Every payment, email and order is checked against the plan you approved.</p>
-      </div>
-
-      <div class="glass pane" role="tabpanel" id="p-record" aria-labelledby="t-record" tabindex="0" hidden>
-        <div class="pane__head"><p class="pane__title">Friday 4 December</p><p class="pane__meta">Your record for the day</p></div>
-        <dl class="proof">
-          <div><dt>What was planned</dt><dd><span class="num">39</span> tasks, <span class="num">$1,342.00</span> going out</dd></div>
-          <div><dt>Who said yes</dt><dd>You, at <span class="num">9:14</span> am, from your phone</dd></div>
-          <div><dt>What happened</dt><dd><span class="num">39</span> done, <span class="num">1</span> extra stopped</dd></div>
-          <div><dt>Money out</dt><dd><span class="num">$1,342.00</span>, exactly as approved</dd></div>
-          <div><dt>Surprises</dt><dd>None</dd></div>
-          <div><dt>Records</dt><dd>Download any day for your accountant or insurer</dd></div>
+      <div class="glass pane" role="tabpanel" id="p-rule" aria-labelledby="t-rule" tabindex="0" hidden>
+        <div class="pane__head"><p class="pane__title">Rule at Issue refund</p><p class="pane__meta">Backtested on <span class="num">2,318</span> runs</p></div>
+<pre class="code"><span class="c"># Runs before every refund. Return a reason to stop.</span>
+<span class="k">def</span> check(call, order, policy):
+    <span class="k">if</span> order.manager_approved:
+        <span class="k">return</span> <span class="k">None</span>
+    <span class="k">if</span> order.already_refunded:
+        <span class="k">return</span> <span class="s">"Order was already refunded"</span>
+    <span class="k">if</span> order.days_since_delivery &gt; policy.window:
+        <span class="k">return</span> <span class="s">"Outside the refund window"</span>
+    <span class="k">return</span> <span class="k">None</span></pre>
+        <dl class="tally tally--pane">
+          <div><dt>Flags caught</dt><dd class="num">14/14</dd></div>
+          <div><dt>New catches</dt><dd class="num">2</dd></div>
+          <div><dt>Wrongly stopped</dt><dd class="num">0</dd></div>
         </dl>
+      </div>
+
+      <div class="glass pane" role="tabpanel" id="p-proof" aria-labelledby="t-proof" tabindex="0" hidden>
+        <div class="pane__head"><p class="pane__title">Receipt <span class="num">#48213</span></p><p class="pane__meta is-ok">Signature valid</p></div>
+        <dl class="proof">
+          <div><dt>Action</dt><dd>Refund order <span class="num">88217</span>, <span class="num">$640.00</span></dd></div>
+          <div><dt>Decision</dt><dd>Approved, manager exception</dd></div>
+          <div><dt>Approved by</dt><dd>Dana R., signed in with SSO</dd></div>
+          <div><dt>What they saw</dt><dd class="mono">sha256 7c1e…a90b</dd></div>
+          <div><dt>Rule in force</dt><dd>Issue refund, version <span class="num">3</span></dd></div>
+          <div><dt>Chain</dt><dd class="mono">prev 3f9d…12ce · signed ed25519</dd></div>
+        </dl>
+        <p class="pane__fine">Check it yourself with <code class="call">heed verify</code>. Receipts are chained, so editing any one breaks every receipt after it.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec mornings" id="morning" aria-labelledby="morn-head">
+<section class="sec mornings" id="proof" aria-labelledby="proof-head">
   <div class="container">
     <div class="sec__head">
-      <h2 id="morn-head">Ten minutes, over coffee.</h2>
-      <p class="lead">One message a morning, with only the things that need you.</p>
+      <h2 id="proof-head">Proof that travels.</h2>
+      <p class="lead">Logs kept by the system that ran the agent don’t prove much. Heed keeps an independent record your auditor, insurer and CFO can rely on.</p>
     </div>
     <div class="wells">
       <figure class="well">
         <div class="well__stage">
           <div class="note">
-            <div class="note__head"><span class="note__from"><span class="wordmark__dot" aria-hidden="true"></span>Heed</span><span class="note__time num">9:02 am</span></div>
-            <p class="note__title">Today’s plan: <span class="num">39</span> tasks, <span class="num">1</span> needs you</p>
-            <p class="note__body"><span class="num">38</span> follow your rules. One supplier order is over your <span class="num">$500</span> limit, for <span class="num">1,180<span class="c">.00</span></span>.</p>
-            <p class="note__link">Look and approve</p>
+            <div class="note__head"><span class="note__from"><span class="wordmark__dot" aria-hidden="true"></span>Heed receipt</span><span class="note__time num">#48213</span></div>
+            <p class="note__title">Approved by Dana R. at <span class="num">14:32</span></p>
+            <p class="note__body">Refund of <span class="num">640<span class="c">.00</span></span> on order <span class="num">88217</span>, outside the window, as a manager exception. Signed and chained to <span class="num">412</span> earlier sign-offs.</p>
+            <p class="note__link">Verify this receipt</p>
           </div>
         </div>
-        <figcaption><span class="well__title">A short note, not a dashboard</span>By email or chat, in plain English.</figcaption>
+        <figcaption><span class="well__title">A named person on every decision</span>Signed, chained and checkable without trusting Heed.</figcaption>
       </figure>
       <figure class="well">
         <div class="well__stage">
           <div class="hand">
-            <p class="hand__title"><span>Supplier order</span> <span class="num">1,180<span class="c">.00</span></span></p>
-            <div class="hand__row"><span class="who" aria-hidden="true">You</span><span><b>You approved it</b><span class="hand__meta">From your phone, <span class="num">9:14</span> am</span></span></div>
-            <p class="hand__msg">“Go ahead, we’re low on boxes.”</p>
-            <div class="hand__acts"><span class="pill pill--on">Approved</span><span class="pill">Saved to your records</span></div>
+            <p class="hand__title"><span>Agent spend, November</span> <span class="num">$4,210</span></p>
+            <div class="hand__row"><span class="who" aria-hidden="true">$</span><span><b>Refunds team over budget</b><span class="hand__meta"><span class="num">$1,840</span> of a <span class="num">$1,500</span> budget</span></span></div>
+            <p class="hand__msg">Most of the overrun is the policy-research sub-agent, at <span class="num">$1.20</span> a run.</p>
+            <div class="hand__acts"><span class="pill pill--on">Cost by team</span><span class="pill">Budget alerts</span></div>
           </div>
         </div>
-        <figcaption><span class="well__title">One tap to say yes or no</span>Your answer and your note are kept with the order.</figcaption>
+        <figcaption><span class="well__title">What every kind of work costs</span>Per run, per team and per station, at your model prices.</figcaption>
       </figure>
     </div>
   </div>
@@ -182,61 +211,61 @@
 <section class="sec month" id="november" aria-labelledby="month-head">
   <div class="container">
     <div class="sec__head">
-      <h2 id="month-head">November, at a glance.</h2>
-      <p class="lead">The busywork got done every day. Twice it hit something unexpected and stopped to ask.</p>
+      <h2 id="month-head">November, run by run.</h2>
+      <p class="lead">Rules held <span class="num">10</span> runs before they did damage. People signed off on <span class="num">412</span> more.</p>
     </div>
-    <div class="month__stage"><div class="glass strip" role="img" aria-label="Tasks handled each day in November, sample: 30 to 48 on weekdays, fewer at weekends, stopped to ask on the 6th and 19th">
-      <span class="night" style="--h:6%" data-tip="1 November: 3 tasks"><i></i><b class="num">1</b></span>
-      <span class="night" style="--h:98%" data-tip="2 November: 47 tasks"><i></i><b class="num">2</b></span>
-      <span class="night" style="--h:92%" data-tip="3 November: 44 tasks"><i></i><b class="num">3</b></span>
-      <span class="night" style="--h:92%" data-tip="4 November: 44 tasks"><i></i><b class="num">4</b></span>
-      <span class="night" style="--h:96%" data-tip="5 November: 46 tasks"><i></i><b class="num">5</b></span>
-      <span class="night is-flag" style="--h:100%" data-tip="6 November: 48 tasks, it tried to pay a supplier twice, stopped"><i></i><b class="num">6</b></span>
-      <span class="night" style="--h:23%" data-tip="7 November: 11 tasks"><i></i><b class="num">7</b></span>
-      <span class="night" style="--h:4%" data-tip="8 November: 1 tasks"><i></i><b class="num">8</b></span>
-      <span class="night" style="--h:96%" data-tip="9 November: 46 tasks"><i></i><b class="num">9</b></span>
-      <span class="night" style="--h:94%" data-tip="10 November: 45 tasks"><i></i><b class="num">10</b></span>
-      <span class="night" style="--h:73%" data-tip="11 November: 35 tasks"><i></i><b class="num">11</b></span>
-      <span class="night" style="--h:69%" data-tip="12 November: 33 tasks"><i></i><b class="num">12</b></span>
-      <span class="night" style="--h:92%" data-tip="13 November: 44 tasks"><i></i><b class="num">13</b></span>
-      <span class="night" style="--h:25%" data-tip="14 November: 12 tasks"><i></i><b class="num">14</b></span>
-      <span class="night" style="--h:4%" data-tip="15 November: 1 tasks"><i></i><b class="num">15</b></span>
-      <span class="night" style="--h:67%" data-tip="16 November: 32 tasks"><i></i><b class="num">16</b></span>
-      <span class="night" style="--h:98%" data-tip="17 November: 47 tasks"><i></i><b class="num">17</b></span>
-      <span class="night" style="--h:65%" data-tip="18 November: 31 tasks"><i></i><b class="num">18</b></span>
-      <span class="night is-flag" style="--h:88%" data-tip="19 November: 42 tasks, a new order came in after you approved, it asked first"><i></i><b class="num">19</b></span>
-      <span class="night" style="--h:92%" data-tip="20 November: 44 tasks"><i></i><b class="num">20</b></span>
-      <span class="night" style="--h:21%" data-tip="21 November: 10 tasks"><i></i><b class="num">21</b></span>
-      <span class="night" style="--h:4%" data-tip="22 November: 0 tasks"><i></i><b class="num">22</b></span>
-      <span class="night" style="--h:96%" data-tip="23 November: 46 tasks"><i></i><b class="num">23</b></span>
-      <span class="night" style="--h:67%" data-tip="24 November: 32 tasks"><i></i><b class="num">24</b></span>
-      <span class="night" style="--h:65%" data-tip="25 November: 31 tasks"><i></i><b class="num">25</b></span>
-      <span class="night" style="--h:65%" data-tip="26 November: 31 tasks"><i></i><b class="num">26</b></span>
-      <span class="night" style="--h:75%" data-tip="27 November: 36 tasks"><i></i><b class="num">27</b></span>
-      <span class="night" style="--h:23%" data-tip="28 November: 11 tasks"><i></i><b class="num">28</b></span>
-      <span class="night" style="--h:4%" data-tip="29 November: 0 tasks"><i></i><b class="num">29</b></span>
-      <span class="night is-last" style="--h:92%" data-tip="30 November: 44 tasks, latest"><i></i><b class="num">30</b></span>
+    <div class="month__stage"><div class="glass strip" role="img" aria-label="Runs each day in November, sample: around 340 to 420 on weekdays, fewer at weekends, with rules holding runs on the 6th, 12th, 19th and 25th">
+      <span class="night" style="--h:35%" data-tip="1 November: 149 runs"><i></i><b class="num">1</b></span>
+      <span class="night" style="--h:89%" data-tip="2 November: 372 runs"><i></i><b class="num">2</b></span>
+      <span class="night" style="--h:92%" data-tip="3 November: 385 runs"><i></i><b class="num">3</b></span>
+      <span class="night" style="--h:97%" data-tip="4 November: 407 runs"><i></i><b class="num">4</b></span>
+      <span class="night" style="--h:82%" data-tip="5 November: 343 runs"><i></i><b class="num">5</b></span>
+      <span class="night is-flag" style="--h:95%" data-tip="6 November: 399 runs, rule held 3 refunds"><i></i><b class="num">6</b></span>
+      <span class="night" style="--h:37%" data-tip="7 November: 155 runs"><i></i><b class="num">7</b></span>
+      <span class="night" style="--h:27%" data-tip="8 November: 113 runs"><i></i><b class="num">8</b></span>
+      <span class="night" style="--h:86%" data-tip="9 November: 360 runs"><i></i><b class="num">9</b></span>
+      <span class="night" style="--h:84%" data-tip="10 November: 354 runs"><i></i><b class="num">10</b></span>
+      <span class="night" style="--h:92%" data-tip="11 November: 387 runs"><i></i><b class="num">11</b></span>
+      <span class="night is-flag" style="--h:95%" data-tip="12 November: 400 runs, rule held 2 emails"><i></i><b class="num">12</b></span>
+      <span class="night" style="--h:88%" data-tip="13 November: 371 runs"><i></i><b class="num">13</b></span>
+      <span class="night" style="--h:39%" data-tip="14 November: 164 runs"><i></i><b class="num">14</b></span>
+      <span class="night" style="--h:34%" data-tip="15 November: 144 runs"><i></i><b class="num">15</b></span>
+      <span class="night" style="--h:84%" data-tip="16 November: 353 runs"><i></i><b class="num">16</b></span>
+      <span class="night" style="--h:98%" data-tip="17 November: 413 runs"><i></i><b class="num">17</b></span>
+      <span class="night" style="--h:88%" data-tip="18 November: 371 runs"><i></i><b class="num">18</b></span>
+      <span class="night is-flag" style="--h:81%" data-tip="19 November: 341 runs, rule held 4 refunds"><i></i><b class="num">19</b></span>
+      <span class="night" style="--h:87%" data-tip="20 November: 367 runs"><i></i><b class="num">20</b></span>
+      <span class="night" style="--h:40%" data-tip="21 November: 166 runs"><i></i><b class="num">21</b></span>
+      <span class="night" style="--h:30%" data-tip="22 November: 127 runs"><i></i><b class="num">22</b></span>
+      <span class="night" style="--h:86%" data-tip="23 November: 363 runs"><i></i><b class="num">23</b></span>
+      <span class="night" style="--h:93%" data-tip="24 November: 389 runs"><i></i><b class="num">24</b></span>
+      <span class="night is-flag" style="--h:86%" data-tip="25 November: 360 runs, rule held 1 refund"><i></i><b class="num">25</b></span>
+      <span class="night" style="--h:83%" data-tip="26 November: 349 runs"><i></i><b class="num">26</b></span>
+      <span class="night" style="--h:85%" data-tip="27 November: 357 runs"><i></i><b class="num">27</b></span>
+      <span class="night" style="--h:43%" data-tip="28 November: 179 runs"><i></i><b class="num">28</b></span>
+      <span class="night" style="--h:35%" data-tip="29 November: 149 runs"><i></i><b class="num">29</b></span>
+      <span class="night is-last" style="--h:94%" data-tip="30 November: 396 runs"><i></i><b class="num">30</b></span>
     </div></div>
     <dl class="tally">
-      <div><dt>Tasks handled</dt><dd class="num">897</dd></div>
-      <div><dt>Your time</dt><dd class="num">3<span class="c">.5</span> hrs</dd></div>
-      <div><dt>Times it stopped to ask</dt><dd class="num is-open">2</dd></div>
-      <div><dt>Done without your OK</dt><dd class="num">0</dd></div>
+      <div><dt>Runs</dt><dd class="num">9,183</dd></div>
+      <div><dt>Est. cost</dt><dd class="num">$4,210</dd></div>
+      <div><dt>Held by rules</dt><dd class="num is-open">10</dd></div>
+      <div><dt>Signed sign-offs</dt><dd class="num">412</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="sec surfaces" id="trust" aria-labelledby="trust-head">
+<section class="sec surfaces" id="plans" aria-labelledby="plans-head">
   <div class="container">
     <div class="sec__head">
-      <h2 id="trust-head">For owners who are done with AI hype.</h2>
-      <p class="lead">You don’t have to trust the AI. You only have to read a short list and say yes or no.</p>
+      <h2 id="plans-head">Start on your own laptop.</h2>
+      <p class="lead">The map is free. You pay when you enforce rules and need proof.</p>
     </div>
     <ul class="surf">
-      <li><span class="surf__name">Plain English</span><span class="surf__how">Every plan is a short list you can read in a minute.</span></li>
-      <li><span class="surf__name">Your limits</span><span class="surf__how">It can’t spend, or contact anyone, beyond what you allow.</span></li>
-      <li><span class="surf__name">No surprises</span><span class="surf__how">Anything not on the approved list is stopped and sent to you.</span></li>
-      <li><span class="surf__name">Every dollar on record</span><span class="surf__how">Who approved what, and when, ready for your accountant.</span></li>
+      <li><span class="surf__name">Free</span><span class="surf__how">The Line Map on your own agent logs, with cost estimates. Runs locally.</span></li>
+      <li><span class="surf__name">Team</span><span class="surf__how">Shared maps, cost by team, flags, and rules you can backtest.</span></li>
+      <li><span class="surf__name">Business</span><span class="surf__how">Rules enforced before the action, approvals with SSO, signed receipts.</span></li>
+      <li><span class="surf__name">Enterprise</span><span class="surf__how">Evidence packs for the EU AI Act and ISO 42001, two-person approval, self-hosting.</span></li>
     </ul>
   </div>
 </section>
@@ -249,25 +278,56 @@
     <div class="close-band__scrim" aria-hidden="true"></div>
     <div class="container close-band__in">
       <div class="glass book">
-        <h2 id="book-head">Get your evenings back.</h2>
-        <p class="lead">We’re working with a small number of businesses and setting each one up with them. Tell us what eats your week, and we’ll show you what Heed could take off your plate.</p>
-        <a class="btn book__btn" href="mailto:hello@takeheed.ai?subject=Heed%20call" data-cta="footer">Book a 20-minute call</a>
-        <p class="book__fine">Or write to <a href="mailto:hello@takeheed.ai">hello@takeheed.ai</a>. A person will reply.</p>
+        <h2 id="book-head">See your own agents’ map.</h2>
+        <p class="lead">We’re onboarding a few teams that run agents in production. Bring a week of logs, and we’ll show you the map, the wrong turns and what they cost.</p>
+        <div class="acts-row">
+          <a class="btn book__btn" href="mailto:hello@takeheed.ai?subject=Heed%20Line%20Map" data-cta="footer-call">Book a call</a>
+          <a class="btn btn--ghost book__btn" href="/demo" data-cta="footer-demo">Explore the demo</a>
+        </div>
+        <p class="book__fine">Or write to <a href="mailto:hello@takeheed.ai">hello@takeheed.ai</a>.</p>
       </div>
     </div>
   </section>
   <div class="container foot__base">
     <p class="wordmark"><span class="wordmark__dot" aria-hidden="true"></span>Heed</p>
-    <nav class="foot__links" aria-label="Footer"><a href="#how">How it works</a><a href="#morning">Your morning</a><a href="#trust">Why trust it</a><a href="/digest/">Digest</a><a href="https://heed.run/docs">For developers</a><a href="#call">Book a call</a></nav>
+    <nav class="foot__links" aria-label="Footer"><a href="#how">How it works</a><a href="#proof">Proof</a><a href="#plans">Plans</a><a href="/demo">Demo</a><a href="/digest/">Digest</a><a href="https://heed.run/docs">Docs</a></nav>
     <p class="foot__legal">&copy; 2026 <a href="https://developdigitally.com">Develop Digitally Limited</a></p>
-    <p class="foot__credits">Examples on this page are illustrations, not customer data. Photographs: <a href="https://commons.wikimedia.org/wiki/File:Vallee-brouillard.jpg">Thomas Bresson</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:Conwy_Estuary_at_dusk_-_geograph.org.uk_-_4556293.jpg">Matt Harrop</a> (CC BY-SA 2.0), Wikimedia Commons.</p>
+    <p class="foot__credits">Figures on this page are sample data showing the product’s shape. Photographs: <a href="https://commons.wikimedia.org/wiki/File:Vallee-brouillard.jpg">Thomas Bresson</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:Conwy_Estuary_at_dusk_-_geograph.org.uk_-_4556293.jpg">Matt Harrop</a> (CC BY-SA 2.0), Wikimedia Commons.</p>
   </div>
 </footer>
 
 <script>
 document.querySelectorAll('[data-cta]').forEach((a) => a.addEventListener('click', () => {
-  if (typeof gtag === 'function') gtag('event', 'book_call_click', { placement: a.dataset.cta });
+  if (typeof gtag === 'function') gtag('event', 'cta_click', { placement: a.dataset.cta });
 }));
+// trains on the hero map
+(() => {
+  const g = document.getElementById('tm-trains');
+  if (!g || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const lines = [['tm-r', 1.2, 'var(--tm-coral)'], ['tm-e', .5, 'var(--tm-violet)'], ['tm-c', .4, 'var(--tm-teal)'], ['tm-b', .45, 'var(--tm-amber)']]
+    .map(([id, rate, c]) => { const p = document.getElementById(id); return { p, len: p.getTotalLength(), rate, c, next: 0 }; });
+  const live = []; let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(50, now - last); last = now;
+    for (const l of lines) {
+      if (now > l.next) {
+        const bad = l.p.id === 'tm-r' && Math.random() < .14;
+        const d = document.createElementNS(NS, 'circle');
+        d.setAttribute('r', 4.5); d.setAttribute('class', 'tm-train' + (bad ? ' is-bad' : '')); d.style.setProperty('--c', l.c);
+        g.appendChild(d); live.push({ d, l, pos: 0, v: .05 + Math.random() * .03 });
+        l.next = now + (1800 + Math.random() * 1600) / l.rate;
+      }
+    }
+    for (let i = live.length - 1; i >= 0; i--) {
+      const t = live[i]; t.pos += t.v * dt;
+      if (t.pos >= t.l.len) { t.d.remove(); live.splice(i, 1); continue; }
+      const q = t.l.p.getPointAtLength(t.pos); t.d.setAttribute('cx', q.x); t.d.setAttribute('cy', q.y);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>

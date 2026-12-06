@@ -292,3 +292,42 @@ h1 { line-height: 1.02; }
 .hero__fine { padding-left: 0; }
 .book__btn { justify-self: start; margin-top: var(--space-xs); }
 .who { font-size: 0.75rem; }
+
+/* Heed: the translucent transit map in the hero */
+:root { --tm-coral: oklch(76% 0.14 40); --tm-violet: oklch(76% 0.12 285); --tm-teal: oklch(78% 0.10 185); --tm-amber: oklch(84% 0.12 80); }
+.tmap { padding-bottom: var(--space-md); }
+.tmap__svg { display: block; width: 100%; height: auto; margin-top: var(--space-2xs); }
+.tm-line { fill: none; stroke: var(--c); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.82; }
+.tm-dash { stroke-dasharray: 9 7; stroke-linecap: butt; }
+.tm-stn, .tm-int { fill: color-mix(in oklab, var(--color-paper) 70%, transparent); stroke: var(--color-ink); stroke-width: 2.2; }
+.tm-write, .tm-wint { fill: var(--color-ink); }
+.tm-flagged { stroke: var(--color-accent-2); stroke-width: 3; fill: var(--color-accent-2); }
+.tm-lbl { font: 500 11px var(--font-body); fill: var(--color-ink-2); }
+.tm-term { font-weight: 600; fill: var(--color-ink); }
+.tm-flag rect { fill: var(--color-accent-2); }
+.tm-flag text { font: 600 10.5px var(--font-body); fill: var(--color-accent-ink); }
+.tm-train { fill: var(--c); stroke: color-mix(in oklab, var(--color-paper) 80%, transparent); stroke-width: 1.5; }
+.tm-train.is-bad { fill: var(--color-accent-2); }
+.tmap__key { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin: var(--space-xs) 0 0; font-size: var(--text-xs); color: var(--color-muted); }
+.tmap__key span { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.tmap__key i { width: 16px; height: 4px; border-radius: 2px; background: var(--c); }
+.tmap__key i.dash { background: repeating-linear-gradient(90deg, var(--c) 0 5px, transparent 5px 8px); }
+
+/* tour panes */
+.story { display: grid; gap: var(--space-md); }
+.story__head { font: 500 1.25rem/1.35 var(--font-display); letter-spacing: -0.01em; }
+.story ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+.story li { position: relative; padding: 0 0 var(--space-sm) var(--space-lg); color: var(--color-ink-2); border-bottom: 1px solid color-mix(in oklab, var(--color-light) 7%, transparent); }
+.story li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
+.story li.is-bad::before { background: var(--color-accent-2); }
+.story li b { color: var(--color-accent-2); font-weight: 600; }
+pre.code { margin: 0; padding: var(--space-md); border-radius: var(--radius-inner); background: color-mix(in oklab, var(--color-shade) 45%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-light) 7%, transparent); font: 0.8125rem/1.65 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--color-ink); overflow-x: auto; }
+pre.code .k { color: var(--color-accent); }
+pre.code .s { color: var(--tm-teal); }
+pre.code .c { color: var(--color-muted); font-style: italic; }
+.tally--pane { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-lg); }
+.pane__meta.is-ok { color: var(--color-accent); font-weight: 600; }
+.pane__meta.is-ok::before { content: "✓ "; }
+.acts-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
+.acts-row .book__btn { margin-top: 0; }
+@media (max-width: 40rem) { .tally--pane { grid-template-columns: 1fr 1fr 1fr; } .tm-lbl { font-size: 12px; } }
