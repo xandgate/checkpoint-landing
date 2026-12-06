@@ -177,7 +177,7 @@ pre.code { margin: 0; padding: 12px; overflow-x: auto; font: 12.5px/1.6 var(--fo
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><a href="/" style="color:inherit;text-decoration:none"><b>Heed</b></a><span>Line map · support agents · last 30 days · sample data</span></div>
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none"><b>Heed</b></a><a href="https://calendar.app.google/9hVQHsX9qZZjefzV7" target="_blank" rel="noopener" data-cta="demo-call" style="margin-left:12px;font-size:13px;font-weight:700;color:var(--focus)">Book a 15-minute call ↗</a><span>Line map · support agents · last 30 days · sample data</span></div>
     <dl class="stats" aria-label="Summary">
       <div><dt>Trips</dt><dd>9,842</dd></div>
       <div><dt>Stations</dt><dd>13</dd></div>
@@ -529,5 +529,6 @@ renderBoard();
 })();
 </script>
 
+<script>document.querySelector('[data-cta="demo-call"]')?.addEventListener('click',()=>{if(typeof gtag==='function')gtag('event','cta_click',{placement:'demo-call'});});</script>
 </body>
 </html>
