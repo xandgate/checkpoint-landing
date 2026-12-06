@@ -1,1042 +1,273 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXQ278R83J"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-PXQ278R83J');
-  </script>
-  <title>Heed — Enforced governance for AI agents</title>
-  <meta name="description" content="Heed intercepts AI agent actions before they execute — enforced at the harness level, not cooperative. Plugin installs in 5 minutes. Full audit trail. Local-first privacy." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg:         #080808;
-      --surface:    #101010;
-      --surface-2:  #161616;
-      --border:     #1f1f1f;
-      --border-2:   #2a2a2a;
-      --text:       #f0f0f0;
-      --muted:      #606060;
-      --muted-2:    #888888;
-      --accent:     #4ade80;
-      --accent-dim: rgba(74,222,128,0.08);
-      --accent-mid: rgba(74,222,128,0.15);
-      --approved:   #4ade80;
-      --rejected:   #f87171;
-      --pending:    #fbbf24;
-      --code-bg:    #0c0c0c;
-      --radius:     8px;
-      --radius-lg:  14px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── Layout ─────────────────────────────────────────────── */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-    .section { padding: 96px 0; }
-    .section-sm { padding: 64px 0; }
-
-    /* ── Typography ─────────────────────────────────────────── */
-    h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
-    h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-    h3 { font-size: 1.1rem; font-weight: 600; }
-    p  { color: var(--muted-2); line-height: 1.75; }
-
-    .label {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
-    /* ── Nav ────────────────────────────────────────────────── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      border-bottom: 1px solid var(--border);
-      background: rgba(8,8,8,0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 60px;
-    }
-    .logo {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .logo-icon {
-      width: 28px;
-      height: 28px;
-      background: var(--accent);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .logo-icon svg { width: 16px; height: 16px; color: #000; }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a {
-      font-size: 0.88rem;
-      color: var(--muted-2);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* ── Buttons ────────────────────────────────────────────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 10px 20px;
-      border-radius: var(--radius);
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #000;
-    }
-    .btn-primary:hover { background: #6ee7b7; transform: translateY(-1px); }
-    .btn-secondary {
-      background: transparent;
-      color: var(--muted-2);
-      border: 1px solid var(--border-2);
-    }
-    .btn-secondary:hover { color: var(--text); border-color: var(--muted); }
-    .btn-lg { font-size: 1rem; padding: 14px 28px; }
-
-    /* ── Hero ───────────────────────────────────────────────── */
-    .hero {
-      padding: 160px 0 80px;
-      text-align: center;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--accent);
-      background: var(--accent-dim);
-      border: 1px solid rgba(74,222,128,0.2);
-      padding: 6px 14px;
-      border-radius: 100px;
-      margin-bottom: 32px;
-    }
-    .hero-badge .dot {
-      width: 6px; height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.85); }
-    }
-    .hero h1 { max-width: 780px; margin: 0 auto 24px; }
-    .hero h1 span { color: var(--accent); }
-    .hero-sub {
-      font-size: 1.15rem;
-      max-width: 540px;
-      margin: 0 auto 40px;
-      color: var(--muted-2);
-    }
-    .hero-ctas {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 56px;
-    }
-    .hero-compat {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .hero-compat span { color: var(--muted-2); }
-
-    /* ── Live feed ──────────────────────────────────────────── */
-    .feed-wrapper {
-      max-width: 680px;
-      margin: 0 auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      overflow: hidden;
-    }
-    .feed-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .feed-title {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted-2);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .feed-live {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      color: var(--approved);
-      font-weight: 600;
-    }
-    .feed-live .dot {
-      width: 5px; height: 5px;
-      background: var(--approved);
-      border-radius: 50%;
-      animation: pulse 1.5s infinite;
-    }
-    .feed-list {
-      padding: 8px 0;
-      min-height: 240px;
-      overflow: hidden;
-      position: relative;
-    }
-    .feed-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 18px;
-      border-bottom: 1px solid var(--border);
-      animation: slideIn 0.4s ease;
-      transition: opacity 0.3s;
-    }
-    .feed-item:last-child { border-bottom: none; }
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateY(-8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .feed-status {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .feed-status.approved { background: var(--approved); }
-    .feed-status.rejected { background: var(--rejected); }
-    .feed-status.pending  { background: var(--pending); animation: pulse 1.5s infinite; }
-    .feed-body { flex: 1; min-width: 0; text-align: left; }
-    .feed-action {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .feed-meta { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
-    .feed-badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 100px;
-      flex-shrink: 0;
-    }
-    .feed-badge.approved { background: rgba(74,222,128,0.12); color: var(--approved); }
-    .feed-badge.rejected { background: rgba(248,113,113,0.12); color: var(--rejected); }
-    .feed-badge.pending  { background: rgba(251,191,36,0.12);  color: var(--pending);  }
-
-    /* ── Problem ────────────────────────────────────────────── */
-    .problem { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-top: 48px;
-    }
-    .problem-card {
-      background: var(--surface);
-      padding: 32px;
-    }
-    .problem-card .incident {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--rejected);
-      background: rgba(248,113,113,0.06);
-      border: 1px solid rgba(248,113,113,0.15);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-    .problem-card p { font-size: 0.9rem; }
-
-    /* ── How it works ───────────────────────────────────────── */
-    .steps { display: flex; flex-direction: column; gap: 2px; margin-top: 56px; }
-    .step {
-      display: grid;
-      grid-template-columns: 48px 1fr 1fr;
-      gap: 32px;
-      align-items: start;
-      padding: 40px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .step:last-child { border-bottom: none; }
-    .step-num {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      padding-top: 4px;
-    }
-    .step-copy h3 { font-size: 1.15rem; margin-bottom: 10px; }
-    .step-copy p { font-size: 0.9rem; }
-    .code-block {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      line-height: 1.7;
-      color: var(--muted-2);
-      overflow-x: auto;
-    }
-    .code-block .key   { color: #93c5fd; }
-    .code-block .str   { color: #86efac; }
-    .code-block .num   { color: #fca5a5; }
-    .code-block .punct { color: var(--muted); }
-    .code-block .comm  { color: var(--muted); font-style: italic; }
-    .code-block .verb  { color: var(--accent); font-weight: 500; }
-    .code-block .url   { color: #c4b5fd; }
-
-    /* ── Callout ────────────────────────────────────────────── */
-    .callout {
-      background: var(--accent-dim);
-      border: 1px solid rgba(74,222,128,0.15);
-      border-radius: var(--radius-lg);
-      padding: 48px;
-      text-align: center;
-      margin: 0 auto;
-    }
-    .callout h2 { margin-bottom: 16px; }
-    .callout p { max-width: 520px; margin: 0 auto; font-size: 1rem; }
-    .callout-comparison {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 24px;
-      align-items: center;
-      margin-top: 40px;
-      text-align: left;
-    }
-    .compare-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-    }
-    .compare-box .compare-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-    .compare-box.them .compare-label { color: var(--muted); }
-    .compare-box.us   .compare-label { color: var(--accent); }
-    .compare-box h3 { font-size: 1rem; margin-bottom: 6px; }
-    .compare-box p  { font-size: 0.85rem; }
-    .vs-divider { font-size: 1.4rem; font-weight: 700; color: var(--muted); text-align: center; }
-
-    /* ── Features ───────────────────────────────────────────── */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-top: 48px;
-    }
-    .feature {
-      background: var(--surface);
-      padding: 32px;
-    }
-    .feature-icon {
-      width: 36px; height: 36px;
-      background: var(--accent-dim);
-      border: 1px solid rgba(74,222,128,0.15);
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-    .feature-icon svg { width: 18px; height: 18px; color: var(--accent); }
-    .feature h3 { margin-bottom: 8px; }
-    .feature p  { font-size: 0.88rem; }
-
-    /* ── EU AI Act ──────────────────────────────────────────── */
-    .euai {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .euai-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-    .euai-quote {
-      border-left: 3px solid var(--accent);
-      padding-left: 24px;
-      margin: 32px 0;
-    }
-    .euai-quote p {
-      font-size: 1.05rem;
-      font-style: italic;
-      color: var(--muted-2);
-      line-height: 1.6;
-    }
-    .euai-quote cite { font-size: 0.8rem; color: var(--muted); margin-top: 8px; display: block; font-style: normal; }
-    .euai-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .euai-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.9rem;
-      color: var(--muted-2);
-    }
-    .euai-list li::before {
-      content: '✓';
-      color: var(--accent);
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* ── Pricing ────────────────────────────────────────────── */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 48px;
-    }
-    .plan {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: border-color 0.2s;
-    }
-    .plan:hover { border-color: var(--border-2); }
-    .plan.featured {
-      border-color: rgba(74,222,128,0.3);
-      background: var(--accent-dim);
-    }
-    .plan-badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(74,222,128,0.12);
-      padding: 3px 10px;
-      border-radius: 100px;
-      display: inline-block;
-      margin-bottom: 8px;
-      align-self: flex-start;
-    }
-    .plan-name { font-size: 0.82rem; font-weight: 600; color: var(--muted-2); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-    .plan-price { font-size: 2rem; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: 2px; }
-    .plan-price span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
-    .plan-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 20px; }
-    .plan-divider { height: 1px; background: var(--border); margin: 16px 0; }
-    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 9px; flex: 1; }
-    .plan-features li { font-size: 0.82rem; color: var(--muted-2); display: flex; align-items: flex-start; gap: 8px; }
-    .plan-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
-    .plan-cta { margin-top: 24px; text-align: center; }
-
-    /* ── Final CTA ──────────────────────────────────────────── */
-    .final-cta {
-      text-align: center;
-      padding: 120px 0;
-    }
-    .final-cta h2 { margin-bottom: 16px; }
-    .final-cta p { max-width: 440px; margin: 0 auto 40px; }
-
-    /* ── Footer ─────────────────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-    }
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    footer p { font-size: 0.82rem; color: var(--muted); }
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; }
-    .footer-links a:hover { color: var(--muted-2); }
-
-    /* ── Responsive ─────────────────────────────────────────── */
-    @media (max-width: 768px) {
-      .step { grid-template-columns: 36px 1fr; }
-      .step-code { grid-column: 2; }
-      .euai-inner { grid-template-columns: 1fr; gap: 32px; }
-      .callout-comparison { grid-template-columns: 1fr; }
-      .vs-divider { display: none; }
-      .nav-links a:not(:last-child) { display: none; }
-    }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Heed",
-    "url": "https://takeheed.ai",
-    "applicationCategory": "DeveloperApplication",
-    "applicationSubCategory": "AI Agent Governance",
-    "operatingSystem": "Any (cloud API, no installation required)",
-    "description": "Heed is a plugin-enforced governance layer for AI agents. It installs inside the agent harness (Hermes, OpenClaw, Claude Code, Cursor) and intercepts every tool call before execution — classifying intent, checking policies, and gating high-risk actions for human approval. The agent cannot bypass the gate. Local-first classification with zero API calls on the hot path. EU AI Act Article 14 compliant.",
-    "keywords": "HITL, human-in-the-loop, AI agent governance, EU AI Act, EU AI Act Article 14, NIST AI RMF, agentic ops, action gateway, enterprise architect, enterprise AI governance, coding agent circuit breaker, token waste prevention, AI agent approval, AI oversight, pre-execution control, AI compliance, LLM agent safety, multi-agent systems, webhook approval, autonomous agent control",
-    "featureList": [
-      "Plugin-enforced governance — agent cannot bypass",
-      "Three-tier speed model: pass-through, grace period, HITL gate",
-      "Shadow mode for zero-risk onboarding",
-      "Rule-based semantic classifier (<1ms)",
-      "Local-first classification — 99%+ of tool calls never leave your machine",
-      "Human review notifications via email, Slack, and Telegram",
-      "One-click approve/reject interface",
-      "Immutable audit log — SOC 2 and EU AI Act ready",
-      "HMAC-SHA256 signed webhook delivery",
-      "EU AI Act Article 14 compliance support",
-      "Multi-harness: Hermes, OpenClaw, Claude Code, Cursor"
-    ],
-    "offers": [
-      {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "100 requests per month, no credit card required"},
-      {"@type": "Offer", "name": "Starter", "price": "29", "priceCurrency": "USD", "description": "2,500 requests per month, email and Slack notifications"},
-      {"@type": "Offer", "name": "Pro", "price": "99", "priceCurrency": "USD", "description": "25,000 requests per month, all channels, audit export"},
-      {"@type": "Offer", "name": "Enterprise", "price": "0", "priceCurrency": "USD", "description": "Custom pricing, unlimited requests, SSO, SLA, on-premise"}
-    ],
-    "provider": {
-      "@type": "Organization",
-      "name": "Develop Digitally Limited",
-      "url": "https://developdigitally.com",
-      "contactPoint": {"@type": "ContactPoint", "email": "hello@takeheed.ai", "contactType": "customer support"}
-    },
-    "sameAs": [
-      "https://github.com/xandgate"
-    ],
-    "isAccessibleForFree": true
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PXQ278R83J"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-PXQ278R83J');</script>
+<title>Heed: AI that asks before it acts</title>
+<meta name="description" content="Heed lets an AI assistant handle your business's busywork, like invoice reminders, small refunds and bookings, and checks with you before anything that costs money or goes out in your name.">
+<meta property="og:title" content="Heed: AI that asks before it acts">
+<meta property="og:description" content="Let AI handle the busywork. Nothing that costs money or goes out in your name happens without your OK.">
+<meta property="og:url" content="https://takeheed.ai">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Heed","url":"https://takeheed.ai","email":"hello@takeheed.ai","parentOrganization":{"@type":"Organization","name":"Develop Digitally Limited","url":"https://developdigitally.com"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="scene.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ── Nav ─────────────────────────────────────────────────────────── -->
-<nav>
-  <div class="container nav-inner">
-    <a href="/" class="logo">
-      <div class="logo-icon">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 1L14 4V8C14 11.3 11.3 14.3 8 15C4.7 14.3 2 11.3 2 8V4L8 1Z"/>
-          <path d="M5.5 8L7 9.5L10.5 6"/>
-        </svg>
-      </div>
-      Heed
-    </a>
-    <div class="nav-links">
-      <a href="#how-it-works">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
+<header class="nav" data-nav>
+  <div class="container nav__in">
+    <a class="wordmark" href="#top" aria-label="Heed, home"><span class="wordmark__dot" aria-hidden="true"></span>Heed</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#morning">Your morning</a>
+      <a href="#trust">Why trust it</a>
       <a href="/digest/">Digest</a>
-      <a href="https://heed.run/signup" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" data-gtm="cta_click" data-gtm-loc="nav" data-gtm-plan="free">Get started →</a>
+    </nav>
+    <div class="nav__end">
+      <a class="btn btn--sm" href="#call">Book a call</a>
     </div>
   </div>
-</nav>
+</header>
 
-<!-- ── Hero ────────────────────────────────────────────────────────── -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-badge">
-      <span class="dot"></span>
-      Plugin-enforced governance · Agents can't skip it
-    </div>
-    <h1>Your agent just pushed to production.<br /><span>Without asking.</span><br />Take Heed.</h1>
-    <p class="hero-sub">Heed installs inside your agent harness — intercepting every tool call before execution. The agent can't bypass it. Zero API calls on the hot path. Full audit trail.</p>
-    <div class="hero-ctas">
-      <a href="https://heed.run/signup" class="btn btn-primary btn-lg" data-gtm="cta_click" data-gtm-loc="hero" data-gtm-plan="free">Install the plugin →</a>
-      <a href="#how-it-works" class="btn btn-secondary btn-lg" data-gtm="cta_click" data-gtm-loc="hero_secondary">See how it works</a>
-    </div>
-    <p class="hero-compat">Plugins for <span>Hermes, OpenClaw, Claude Code, Cursor</span>.<br />If it has a hook system, Heed enforces it.</p>
+<main id="main">
 
-    <!-- Live feed -->
-    <div style="margin-top: 48px;">
-      <div class="feed-wrapper">
-        <div class="feed-header">
-          <span class="feed-title">Approval requests</span>
-          <span class="feed-live"><span class="dot"></span>Live</span>
+<section class="hero" id="top" aria-labelledby="hero-head">
+  <div class="hero__ground" aria-hidden="true">
+    <img class="photo hero__photo" src="photos/fog.jpg" width="1920" height="1254" alt="" fetchpriority="high">
+    <div class="hero__scrim"></div>
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-head">AI that asks before it acts.</h1>
+      <p class="lead">Let an assistant handle the busywork. Nothing that costs money or goes out in your name happens without your OK.</p>
+      <div class="hero__acts">
+        <a class="btn" href="mailto:hello@takeheed.ai?subject=Heed%20call" data-cta="hero">Book a 20-minute call</a>
+        <a class="btn btn--fog" href="#how">See how it works</a>
+      </div>
+      <p class="hero__fine">No tech skills needed. You approve from your phone.</p>
+    </div>
+
+    <div class="glass run" aria-label="This morning's plan, sample: 39 tasks, 38 follow your rules, one supplier order of 1,180 dollars waits for you">
+      <div class="run__head">
+        <div>
+          <p class="run__title">This morning’s plan</p>
+          <p class="run__meta">Friday 4 December, ready at <span class="num">9:02</span> am</p>
         </div>
-        <div class="feed-list" id="feed-list">
-          <!-- Populated by JS -->
+        <p class="chip"><span class="chip__dot" aria-hidden="true"></span><span class="num">39</span> tasks</p>
+      </div>
+      <ul class="accts">
+        <li class="acct" style="--d:0"><span class="acct__mark" aria-hidden="true">I</span><span class="acct__name">Overdue invoice reminders<span class="acct__sub"><span class="num">12</span> polite emails</span></span><span class="acct__state is-ok">Your rules</span><span class="acct__bal num">6,240<span class="c">.00</span></span></li>
+        <li class="acct" style="--d:1"><span class="acct__mark" aria-hidden="true">B</span><span class="acct__name">Appointment confirmations<span class="acct__sub"><span class="num">21</span> texts and emails</span></span><span class="acct__state is-ok">Your rules</span><span class="acct__bal num c">no cost</span></li>
+        <li class="acct" style="--d:2"><span class="acct__mark" aria-hidden="true">R</span><span class="acct__name">Small refunds<span class="acct__sub"><span class="num">5</span> under $50 each</span></span><span class="acct__state is-ok">Your rules</span><span class="acct__bal num">162<span class="c">.00</span></span></li>
+        <li class="acct is-open" style="--d:3"><span class="acct__mark" aria-hidden="true">S</span><span class="acct__name">Supplier reorder<span class="acct__sub">40 boxes, over your $500 limit</span></span><span class="acct__state">Needs you</span><span class="acct__bal num">1,180<span class="c">.00</span></span></li>
+        <li class="acct" style="--d:4"><span class="acct__mark" aria-hidden="true">✕</span><span class="acct__name">Anything you didn’t approve<span class="acct__sub">checked every time</span></span><span class="acct__state is-ok">Stopped</span><span class="acct__bal num">0</span></li>
+      </ul>
+      <a class="run__flag" href="#how">
+        <span class="run__flag-dot" aria-hidden="true"></span>
+        <span>A <span class="num">1,180<span class="c">.00</span></span> supplier order needs your OK</span>
+        <span class="run__flag-go">Review</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tour" id="how" aria-labelledby="tour-head">
+  <div class="container tour__grid">
+    <div class="tour__text">
+      <h2 id="tour-head">You set the rules. It does the work.</h2>
+      <p class="lead">Think of a careful new hire who writes down the plan, follows your rules, and asks before spending your money.</p>
+      <div class="tabs" role="tablist" aria-label="How Heed works" data-tabs>
+        <button class="tab" role="tab" type="button" id="t-plan" aria-selected="true" aria-controls="p-plan"><span class="tab__name">It writes a plan</span><span class="tab__line"><span>Before it does anything, it lists exactly what it intends to do, in plain English.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-rules" aria-selected="false" aria-controls="p-rules" tabindex="-1"><span class="tab__name">Your rules decide</span><span class="tab__line"><span>Routine jobs go ahead. Anything over your limits waits for you.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-stop" aria-selected="false" aria-controls="p-stop" tabindex="-1"><span class="tab__name">Nothing off the list</span><span class="tab__line"><span>If it tries anything you didn’t approve, it’s stopped before any money moves.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-record" aria-selected="false" aria-controls="p-record" tabindex="-1"><span class="tab__name">A record of everything</span><span class="tab__line"><span>Who said yes, to what, and when. Ready for your accountant.</span></span></button>
+      </div>
+    </div>
+
+    <div class="tour__stage">
+      <div class="glass pane" role="tabpanel" id="p-plan" aria-labelledby="t-plan" tabindex="0">
+        <div class="pane__head"><p class="pane__title">Today’s plan</p><p class="pane__meta"><span class="num">38</span> of <span class="num">39</span> follow your rules</p></div>
+        <table class="pairs">
+          <caption class="visually-hidden">Part of today's plan, sample</caption>
+          <thead><tr><th scope="col">What it plans to do</th><th scope="col" class="r">Amount</th><th scope="col"><span class="visually-hidden">OK?</span></th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Look over this week’s unpaid invoices</th><td class="num r c">n/a</td><td class="tick" aria-label="fine"></td><td>Just looking</td></tr>
+            <tr><th scope="row">Remind Example Dental about invoice 1041</th><td class="num r">640<span class="c">.00</span></td><td class="tick" aria-label="fine"></td><td>Your reminder rule</td></tr>
+            <tr><th scope="row">Refund order 2207, arrived broken</th><td class="num r">24<span class="c">.00</span></td><td class="tick" aria-label="fine"></td><td>Under $50</td></tr>
+            <tr><th scope="row">Confirm Tuesday 10 am with J. Patel</th><td class="num r c">n/a</td><td class="tick" aria-label="fine"></td><td>Your booking rule</td></tr>
+            <tr class="is-open"><th scope="row">Reorder 40 boxes from Example Supply</th><td class="num r">1,180<span class="c">.00</span></td><td class="gap" aria-label="needs you"></td><td>Over $500, asks you</td></tr>
+            <tr><th scope="row">Refund order 2215, wrong size</th><td class="num r">38<span class="c">.50</span></td><td class="tick" aria-label="fine"></td><td>Under $50</td></tr>
+            <tr><th scope="row">Remind Example Bakery about invoice 1046</th><td class="num r">215<span class="c">.00</span></td><td class="tick" aria-label="fine"></td><td>Your reminder rule</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="glass pane" role="tabpanel" id="p-rules" aria-labelledby="t-rules" tabindex="0" hidden>
+        <div class="pane__head"><p class="pane__title">Your rules</p><p class="pane__meta">Written the way you’d say them</p></div>
+        <ul class="rules">
+          <li><span class="rule__text">Remind customers about overdue invoices, politely, once a week</span><span class="switch is-on" role="img" aria-label="On"></span></li>
+          <li><span class="rule__text">Refund broken or wrong items under <span class="num">$50</span> without asking</span><span class="switch is-on" role="img" aria-label="On"></span></li>
+          <li><span class="rule__text">Ask me before any purchase over <span class="num">$500</span></span><span class="switch is-on" role="img" aria-label="On"></span></li>
+          <li><span class="rule__text">Never email anyone who isn’t already a customer</span><span class="switch is-on" role="img" aria-label="On"></span></li>
+          <li><span class="rule__text">Orders over <span class="num">$5,000</span> need me and my bookkeeper</span><span class="switch" role="img" aria-label="Off"></span></li>
+        </ul>
+      </div>
+
+      <div class="glass pane" role="tabpanel" id="p-stop" aria-labelledby="t-stop" tabindex="0" hidden>
+        <div class="pane__head"><p class="pane__title">Stopped at <span class="num">11:40</span> am</p><p class="pane__meta">Sent to your phone</p></div>
+        <div class="sides">
+          <div class="side"><p class="side__label">You approved</p><p class="side__name">Today’s plan, <span class="num">39</span> tasks</p><p class="side__meta">You said yes at <span class="num">9:14</span> am</p><p class="side__fig num">1,342<span class="c">.00</span></p></div>
+          <div class="side"><p class="side__label">It tried</p><p class="side__name">Refund order 2207 again</p><p class="side__meta">Already refunded this morning</p><p class="side__fig num">24<span class="c">.00</span></p></div>
         </div>
+        <div class="diff"><p>Stopped before any money moved</p><p class="diff__fig num">24<span class="c">.00</span></p></div>
+        <div class="pane__acts"><button class="btn btn--sm" type="button">Keep it stopped</button><button class="btn btn--ghost btn--sm" type="button">Allow it anyway</button></div>
+        <p class="pane__fine">Every payment, email and order is checked against the plan you approved.</p>
+      </div>
+
+      <div class="glass pane" role="tabpanel" id="p-record" aria-labelledby="t-record" tabindex="0" hidden>
+        <div class="pane__head"><p class="pane__title">Friday 4 December</p><p class="pane__meta">Your record for the day</p></div>
+        <dl class="proof">
+          <div><dt>What was planned</dt><dd><span class="num">39</span> tasks, <span class="num">$1,342.00</span> going out</dd></div>
+          <div><dt>Who said yes</dt><dd>You, at <span class="num">9:14</span> am, from your phone</dd></div>
+          <div><dt>What happened</dt><dd><span class="num">39</span> done, <span class="num">1</span> extra stopped</dd></div>
+          <div><dt>Money out</dt><dd><span class="num">$1,342.00</span>, exactly as approved</dd></div>
+          <div><dt>Surprises</dt><dd>None</dd></div>
+          <div><dt>Records</dt><dd>Download any day for your accountant or insurer</dd></div>
+        </dl>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Problem ──────────────────────────────────────────────────────── -->
-<section class="section problem">
+<section class="sec mornings" id="morning" aria-labelledby="morn-head">
   <div class="container">
-    <span class="label">The problem</span>
-    <h2>AI agents break things<br />in new ways.</h2>
-    <div class="problem-grid">
-      <div class="problem-card">
-        <div class="incident">billing-agent: approved $47,200 refund<br/>→ policy threshold: &lt; $50,000 ✓</div>
-        <h3 style="margin-bottom:8px;">The policy loophole</h3>
-        <p>Your agent followed the rules exactly. The rules were wrong for this case. Nobody reviewed it before the money left the account.</p>
-      </div>
-      <div class="problem-card">
-        <div class="incident">email-agent: sent campaign<br/>→ recipients: all_customers (48,203) ✓</div>
-        <h3 style="margin-bottom:8px;">The blast radius</h3>
-        <p>The agent was configured to send emails. Nobody specified that "send" meant "send to everyone, right now, with the draft copy."</p>
-      </div>
-      <div class="problem-card">
-        <div class="incident">code-agent: git push origin main<br/>→ Friday 16:47 EST ✓</div>
-        <h3 style="margin-bottom:8px;">The Friday deploy</h3>
-        <p>Your agent fixed the bug and pushed. Nobody told it that main is production, Friday is sacred, and this particular fix had a side effect.</p>
-      </div>
+    <div class="sec__head">
+      <h2 id="morn-head">Ten minutes, over coffee.</h2>
+      <p class="lead">One message a morning, with only the things that need you.</p>
     </div>
-    <p style="text-align:center; margin-top:32px; font-size:0.9rem;">
-      These aren't hypotheticals. They're the support tickets developers are filing right now.<br/>
-      The problem isn't that your agents are bad. It's that <strong style="color:var(--text)">consequential actions need a human in the loop</strong> — and cooperative gates don't work. We proved it: <strong style="color:var(--text)">agents skip them</strong>.
-    </p>
-  </div>
-</section>
-
-<!-- ── How it works ─────────────────────────────────────────────────── -->
-<section class="section" id="how-it-works">
-  <div class="container">
-    <span class="label">How it works</span>
-    <h2>Three steps. One API.</h2>
-    <div class="steps">
-
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-copy">
-          <h3>The harness intercepts every tool call</h3>
-          <p style="margin-top:8px;">Before any tool executes, the Heed plugin fires. It classifies the action, checks policies, and gates it — all inside the execution pipeline. The agent can't bypass because it doesn't control this step.</p>
-        </div>
-        <div class="code-block step-code">
-<span class="verb">POST</span> <span class="url">/api/v1/hitl/requests</span>
-<span class="comm">X-API-Key: hd_live_...</span>
-
-<span class="punct">{</span>
-  <span class="key">"action"</span><span class="punct">:</span> <span class="str">"send_refund"</span><span class="punct">,</span>
-  <span class="key">"summary"</span><span class="punct">:</span> <span class="str">"Issue $4,200 refund<br/>  to ACME Corp (outside policy)"</span><span class="punct">,</span>
-  <span class="key">"context"</span><span class="punct">:</span> <span class="punct">{</span>
-    <span class="key">"amount"</span><span class="punct">:</span> <span class="num">4200</span><span class="punct">,</span>
-    <span class="key">"customer"</span><span class="punct">:</span> <span class="str">"ACME Corp"</span>
-  <span class="punct">},</span>
-  <span class="key">"callback_url"</span><span class="punct">:</span> <span class="str">"https://app.co/decision"</span>
-<span class="punct">}</span></div>
-      </div>
-
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-copy">
-          <h3>High-risk actions get held for approval</h3>
-          <p style="margin-top:8px;">When a policy match hits, the tool call is blocked and the right human gets notified — Slack, email, or native harness prompt. One click to approve or reject. Works on mobile.</p>
-        </div>
-        <div class="code-block step-code" style="background: var(--surface-2); border-color: var(--border-2); padding: 20px;">
-          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.06em;">Slack notification</div>
-          <div style="background:var(--code-bg); border-radius:6px; padding:14px; border-left: 3px solid var(--pending);">
-            <div style="color:var(--text); font-size:0.82rem; margin-bottom:6px;"><strong>⏳ Approval required</strong></div>
-            <div style="color:var(--muted-2); font-size:0.78rem; margin-bottom:12px; line-height:1.5;">billing-agent wants to issue a <strong style="color:var(--text)">$4,200 refund</strong> to ACME Corp.<br/>This is outside the standard policy threshold.</div>
-            <div style="display:flex; gap:8px;">
-              <span style="background:rgba(74,222,128,0.15); color:var(--approved); padding:5px 12px; border-radius:4px; font-size:0.75rem; font-weight:600;">✓ Approve</span>
-              <span style="background:rgba(248,113,113,0.12); color:var(--rejected); padding:5px 12px; border-radius:4px; font-size:0.75rem; font-weight:600;">✗ Reject</span>
-            </div>
+    <div class="wells">
+      <figure class="well">
+        <div class="well__stage">
+          <div class="note">
+            <div class="note__head"><span class="note__from"><span class="wordmark__dot" aria-hidden="true"></span>Heed</span><span class="note__time num">9:02 am</span></div>
+            <p class="note__title">Today’s plan: <span class="num">39</span> tasks, <span class="num">1</span> needs you</p>
+            <p class="note__body"><span class="num">38</span> follow your rules. One supplier order is over your <span class="num">$500</span> limit, for <span class="num">1,180<span class="c">.00</span></span>.</p>
+            <p class="note__link">Look and approve</p>
           </div>
         </div>
-      </div>
-
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-copy">
-          <h3>Approved actions execute. Blocked ones don't.</h3>
-          <p style="margin-top:8px;">If approved, the harness executes the tool call. If denied, the agent gets a block message. Everything is logged with full context. You have a complete audit trail.</p>
+        <figcaption><span class="well__title">A short note, not a dashboard</span>By email or chat, in plain English.</figcaption>
+      </figure>
+      <figure class="well">
+        <div class="well__stage">
+          <div class="hand">
+            <p class="hand__title"><span>Supplier order</span> <span class="num">1,180<span class="c">.00</span></span></p>
+            <div class="hand__row"><span class="who" aria-hidden="true">You</span><span><b>You approved it</b><span class="hand__meta">From your phone, <span class="num">9:14</span> am</span></span></div>
+            <p class="hand__msg">“Go ahead, we’re low on boxes.”</p>
+            <div class="hand__acts"><span class="pill pill--on">Approved</span><span class="pill">Saved to your records</span></div>
+          </div>
         </div>
-        <div class="code-block step-code">
-<span class="comm">// Webhook payload → your callback_url</span>
-
-<span class="punct">{</span>
-  <span class="key">"id"</span><span class="punct">:</span> <span class="str">"req_a3f5e2c1..."</span><span class="punct">,</span>
-  <span class="key">"status"</span><span class="punct">:</span> <span class="str">"approved"</span><span class="punct">,</span>
-  <span class="key">"decided_by"</span><span class="punct">:</span> <span class="str">"sarah@co.com"</span><span class="punct">,</span>
-  <span class="key">"decided_at"</span><span class="punct">:</span> <span class="str">"2026-05-29T14:32:11Z"</span><span class="punct">,</span>
-  <span class="key">"action"</span><span class="punct">:</span> <span class="str">"send_refund"</span>
-<span class="punct">}</span>
-
-<span class="comm">// Signed with HMAC-SHA256</span>
-<span class="comm">// X-Heed-Signature: sha256=...</span></div>
-      </div>
-
+        <figcaption><span class="well__title">One tap to say yes or no</span>Your answer and your note are kept with the order.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ── Callout ───────────────────────────────────────────────────────── -->
-<section class="section-sm">
+<section class="sec month" id="november" aria-labelledby="month-head">
   <div class="container">
-    <div class="callout">
-      <span class="label">Not cooperative. Enforced.</span>
-      <h2>Cooperative gates fail because agents skip them.<br />Heed <em>enforces</em> — the agent can't bypass.</h2>
-      <p>MCP servers, decorators, and system prompts are suggestions. Heed is a gate the agent can't walk around.</p>
-      <div class="callout-comparison">
-        <div class="compare-box them">
-          <div class="compare-label">Cooperative gates</div>
-          <h3>Will my agent call the gate?</h3>
-          <p style="font-size:0.85rem;">MCP servers, decorators, and system prompts ask the agent to check in before acting. Our dogfooding proved: 0% compliance. Agents optimize for task completion, not governance.</p>
-        </div>
-        <div class="vs-divider">vs</div>
-        <div class="compare-box us">
-          <div class="compare-label">Heed</div>
-          <h3>Can my agent bypass the gate?</h3>
-          <p style="font-size:0.85rem;">No. The plugin lives inside the harness execution pipeline. The agent outputs a tool call — the harness fires our hook before executing. The agent can't skip step 2.</p>
-        </div>
-      </div>
+    <div class="sec__head">
+      <h2 id="month-head">November, at a glance.</h2>
+      <p class="lead">The busywork got done every day. Twice it hit something unexpected and stopped to ask.</p>
     </div>
+    <div class="month__stage"><div class="glass strip" role="img" aria-label="Tasks handled each day in November, sample: 30 to 48 on weekdays, fewer at weekends, stopped to ask on the 6th and 19th">
+      <span class="night" style="--h:6%" data-tip="1 November: 3 tasks"><i></i><b class="num">1</b></span>
+      <span class="night" style="--h:98%" data-tip="2 November: 47 tasks"><i></i><b class="num">2</b></span>
+      <span class="night" style="--h:92%" data-tip="3 November: 44 tasks"><i></i><b class="num">3</b></span>
+      <span class="night" style="--h:92%" data-tip="4 November: 44 tasks"><i></i><b class="num">4</b></span>
+      <span class="night" style="--h:96%" data-tip="5 November: 46 tasks"><i></i><b class="num">5</b></span>
+      <span class="night is-flag" style="--h:100%" data-tip="6 November: 48 tasks, it tried to pay a supplier twice, stopped"><i></i><b class="num">6</b></span>
+      <span class="night" style="--h:23%" data-tip="7 November: 11 tasks"><i></i><b class="num">7</b></span>
+      <span class="night" style="--h:4%" data-tip="8 November: 1 tasks"><i></i><b class="num">8</b></span>
+      <span class="night" style="--h:96%" data-tip="9 November: 46 tasks"><i></i><b class="num">9</b></span>
+      <span class="night" style="--h:94%" data-tip="10 November: 45 tasks"><i></i><b class="num">10</b></span>
+      <span class="night" style="--h:73%" data-tip="11 November: 35 tasks"><i></i><b class="num">11</b></span>
+      <span class="night" style="--h:69%" data-tip="12 November: 33 tasks"><i></i><b class="num">12</b></span>
+      <span class="night" style="--h:92%" data-tip="13 November: 44 tasks"><i></i><b class="num">13</b></span>
+      <span class="night" style="--h:25%" data-tip="14 November: 12 tasks"><i></i><b class="num">14</b></span>
+      <span class="night" style="--h:4%" data-tip="15 November: 1 tasks"><i></i><b class="num">15</b></span>
+      <span class="night" style="--h:67%" data-tip="16 November: 32 tasks"><i></i><b class="num">16</b></span>
+      <span class="night" style="--h:98%" data-tip="17 November: 47 tasks"><i></i><b class="num">17</b></span>
+      <span class="night" style="--h:65%" data-tip="18 November: 31 tasks"><i></i><b class="num">18</b></span>
+      <span class="night is-flag" style="--h:88%" data-tip="19 November: 42 tasks, a new order came in after you approved, it asked first"><i></i><b class="num">19</b></span>
+      <span class="night" style="--h:92%" data-tip="20 November: 44 tasks"><i></i><b class="num">20</b></span>
+      <span class="night" style="--h:21%" data-tip="21 November: 10 tasks"><i></i><b class="num">21</b></span>
+      <span class="night" style="--h:4%" data-tip="22 November: 0 tasks"><i></i><b class="num">22</b></span>
+      <span class="night" style="--h:96%" data-tip="23 November: 46 tasks"><i></i><b class="num">23</b></span>
+      <span class="night" style="--h:67%" data-tip="24 November: 32 tasks"><i></i><b class="num">24</b></span>
+      <span class="night" style="--h:65%" data-tip="25 November: 31 tasks"><i></i><b class="num">25</b></span>
+      <span class="night" style="--h:65%" data-tip="26 November: 31 tasks"><i></i><b class="num">26</b></span>
+      <span class="night" style="--h:75%" data-tip="27 November: 36 tasks"><i></i><b class="num">27</b></span>
+      <span class="night" style="--h:23%" data-tip="28 November: 11 tasks"><i></i><b class="num">28</b></span>
+      <span class="night" style="--h:4%" data-tip="29 November: 0 tasks"><i></i><b class="num">29</b></span>
+      <span class="night is-last" style="--h:92%" data-tip="30 November: 44 tasks, latest"><i></i><b class="num">30</b></span>
+    </div></div>
+    <dl class="tally">
+      <div><dt>Tasks handled</dt><dd class="num">897</dd></div>
+      <div><dt>Your time</dt><dd class="num">3<span class="c">.5</span> hrs</dd></div>
+      <div><dt>Times it stopped to ask</dt><dd class="num is-open">2</dd></div>
+      <div><dt>Done without your OK</dt><dd class="num">0</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ── Features ─────────────────────────────────────────────────────── -->
-<section class="section" id="features">
+<section class="sec surfaces" id="trust" aria-labelledby="trust-head">
   <div class="container">
-    <span class="label">Features</span>
-    <h2>Everything you need.<br />Nothing you don't.</h2>
-    <div class="features-grid">
-
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>
-        </div>
-        <h3>Policy engine</h3>
-        <p>Rule-based classifier matches tool calls in &lt;1ms. Three tiers: pass-through (no match → execute instantly), grace period (low-risk → execute + notify), HITL gate (high-risk → block until human decides). Natural language policies coming soon.</p>
-      </div>
-
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16a2 2 0 0 1 .27.92z"/></svg>
-        </div>
-        <h3>One-click approval</h3>
-        <p>Email and Slack cards with approve/reject buttons. No login required. Works on mobile. The decision takes 10 seconds, not 10 minutes.</p>
-      </div>
-
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <h3>Immutable audit log</h3>
-        <p>Every request, decision, and webhook delivery is logged append-only. SOC 2 and EU AI Act Article 14 ready. Know exactly what happened and when.</p>
-      </div>
-
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        </div>
-        <h3>Shadow mode</h3>
-        <p>Install the plugin, set mode: shadow. Every tool call is classified and logged — nothing is blocked. Review the audit data, tune policies, then flip to enforce. Zero-risk onboarding.</p>
-      </div>
-
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        </div>
-        <h3>Local-first privacy</h3>
-        <p>Classification happens on your machine. 99%+ of tool calls never leave your infrastructure. Only denied and high-risk calls feed the shared classifier. Enterprise: full on-prem, zero data egress.</p>
-      </div>
-
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
-        <h3>Multi-harness</h3>
-        <p>Plugins for Hermes (Grade A), OpenClaw (Grade A), Claude Code (Grade B), and Cursor (Grade B). Same classifier, same policies, same audit trail across every harness your team uses.</p>
-      </div>
-
+    <div class="sec__head">
+      <h2 id="trust-head">For owners who are done with AI hype.</h2>
+      <p class="lead">You don’t have to trust the AI. You only have to read a short list and say yes or no.</p>
     </div>
+    <ul class="surf">
+      <li><span class="surf__name">Plain English</span><span class="surf__how">Every plan is a short list you can read in a minute.</span></li>
+      <li><span class="surf__name">Your limits</span><span class="surf__how">It can’t spend, or contact anyone, beyond what you allow.</span></li>
+      <li><span class="surf__name">No surprises</span><span class="surf__how">Anything not on the approved list is stopped and sent to you.</span></li>
+      <li><span class="surf__name">Every dollar on record</span><span class="surf__how">Who approved what, and when, ready for your accountant.</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- ── EU AI Act ─────────────────────────────────────────────────────── -->
-<section class="section euai">
-  <div class="container euai-inner">
-    <div>
-      <span class="label">Compliance</span>
-      <h2>The EU AI Act requires human oversight. You need a paper trail.</h2>
-      <div class="euai-quote">
-        <p>"High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which the AI system is in use."</p>
-        <cite>— EU AI Act, Article 14 (Human Oversight)</cite>
+</main>
+
+<footer class="foot" id="call">
+  <section class="close-band" aria-labelledby="book-head">
+    <img class="photo close-band__photo" src="photos/estuary.jpg" width="1920" height="1280" alt="A calm estuary at dusk, boats at their moorings under an amber sky" loading="lazy">
+    <div class="close-band__scrim" aria-hidden="true"></div>
+    <div class="container close-band__in">
+      <div class="glass book">
+        <h2 id="book-head">Get your evenings back.</h2>
+        <p class="lead">We’re working with a small number of businesses and setting each one up with them. Tell us what eats your week, and we’ll show you what Heed could take off your plate.</p>
+        <a class="btn book__btn" href="mailto:hello@takeheed.ai?subject=Heed%20call" data-cta="footer">Book a 20-minute call</a>
+        <p class="book__fine">Or write to <a href="mailto:hello@takeheed.ai">hello@takeheed.ai</a>. A person will reply.</p>
       </div>
-      <p style="font-size:0.9rem;">If your agents touch healthcare, finance, legal, government, HR, or critical infrastructure, Article 14 applies. Heed gives you the human control layer and the audit trail to prove it.</p>
     </div>
-    <div>
-      <ul class="euai-list">
-        <li>Every agent action request logged with full context</li>
-        <li>Human decision recorded with timestamp and identity</li>
-        <li>Policy rules versioned and auditable</li>
-        <li>Immutable append-only event log — tamper-evident</li>
-        <li>Configurable approval expiry and escalation</li>
-        <li>On-premise deployment available for sovereign data requirements</li>
-        <li>Plugin-enforced governance — agents cannot bypass the gate</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ── Pricing ───────────────────────────────────────────────────────── -->
-<section class="section" id="pricing">
-  <div class="container">
-    <span class="label">Pricing</span>
-    <h2 style="margin-bottom:8px;">Start free.<br/>Scale when you need to.</h2>
-    <p>No credit card required. Upgrade or downgrade anytime.</p>
-    <div class="pricing-grid">
-
-      <div class="plan">
-        <div class="plan-name">Free</div>
-        <div class="plan-price">$0</div>
-        <div class="plan-desc">For evaluation and personal projects</div>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li>100 requests / month</li>
-          <li>10 policy rules</li>
-          <li>Shadow + enforce modes</li>
-          <li>7-day audit log retention</li>
-          <li>1 tenant</li>
-        </ul>
-        <div class="plan-cta"><a href="https://heed.run/signup" class="btn btn-secondary" style="width:100%; justify-content:center;" data-gtm="cta_click" data-gtm-loc="pricing" data-gtm-plan="free">Get started →</a></div>
-      </div>
-
-      <div class="plan">
-        <div class="plan-name">Starter</div>
-        <div class="plan-price">$29<span>/mo</span></div>
-        <div class="plan-desc">For small teams shipping agents</div>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li>2,500 requests / month</li>
-          <li>Custom policies</li>
-          <li>Email + Slack</li>
-          <li>Full audit trail</li>
-          <li>3 tenants</li>
-        </ul>
-        <div class="plan-cta"><a href="https://buy.stripe.com/4gM9AT8Q4fNYdat8gAf7i00" class="btn btn-secondary" style="width:100%; justify-content:center;" data-gtm="checkout_click" data-gtm-loc="pricing" data-gtm-plan="starter" data-gtm-value="29">Subscribe →</a></div>
-      </div>
-
-      <div class="plan featured">
-        <div class="plan-badge">Most popular</div>
-        <div class="plan-name">Pro</div>
-        <div class="plan-price">$99<span>/mo</span></div>
-        <div class="plan-desc">For teams running agents in production</div>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li>25,000 requests / month</li>
-          <li>Unlimited policy rules</li>
-          <li>Custom classifier training</li>
-          <li>1-year audit log retention</li>
-          <li>Unlimited tenants</li>
-          <li>SOC 2 reports</li>
-          <li>Priority support</li>
-        </ul>
-        <div class="plan-cta"><a href="https://buy.stripe.com/28EaEXc2geJU2vP68sf7i01" class="btn btn-primary" style="width:100%; justify-content:center;" data-gtm="checkout_click" data-gtm-loc="pricing" data-gtm-plan="pro" data-gtm-value="99">Subscribe →</a></div>
-      </div>
-
-      <div class="plan">
-        <div class="plan-name">Enterprise</div>
-        <div class="plan-price" style="font-size:1.4rem; padding-top:6px;">Custom</div>
-        <div class="plan-desc">For regulated industries and government</div>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li>Unlimited requests</li>
-          <li>SLA guarantee</li>
-          <li>SSO / SAML</li>
-          <li>On-premise deployment</li>
-          <li>SOC 2 Type II</li>
-          <li>EU AI Act compliance package</li>
-          <li>Dedicated support</li>
-        </ul>
-        <div class="plan-cta"><a href="mailto:hello@takeheed.ai" class="btn btn-secondary" style="width:100%; justify-content:center;" data-gtm="cta_click" data-gtm-loc="pricing" data-gtm-plan="enterprise">Talk to us →</a></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── Final CTA ─────────────────────────────────────────────────────── -->
-<section class="final-cta">
-  <div class="container">
-    <h2>Your agents are already running.<br />Make sure they're <em>governed</em>.</h2>
-    <p>Free to start. Plugin installs in 5 minutes. Works with every major agent harness.</p>
-    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-      <a href="https://heed.run/signup" class="btn btn-primary btn-lg" data-gtm="cta_click" data-gtm-loc="final_cta" data-gtm-plan="free">Install the plugin — it's free →</a>
-      <a href="https://heed.run/docs" class="btn btn-secondary btn-lg" data-gtm="docs_click" data-gtm-loc="final_cta">Read the docs</a>
-    </div>
-  </div>
-</section>
-
-<!-- ── Footer ────────────────────────────────────────────────────────── -->
-<footer>
-  <div class="container footer-inner">
-    <p>© 2026 Heed. Built by <a href="https://developdigitally.com" style="color:var(--muted-2); text-decoration:none;">Develop Digitally</a>.</p>
-    <div class="footer-links">
-      <a href="https://heed.run/docs">Docs</a>
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
-      <a href="mailto:hello@takeheed.ai">Contact</a>
-    </div>
+  </section>
+  <div class="container foot__base">
+    <p class="wordmark"><span class="wordmark__dot" aria-hidden="true"></span>Heed</p>
+    <nav class="foot__links" aria-label="Footer"><a href="#how">How it works</a><a href="#morning">Your morning</a><a href="#trust">Why trust it</a><a href="/digest/">Digest</a><a href="https://heed.run/docs">For developers</a><a href="#call">Book a call</a></nav>
+    <p class="foot__legal">&copy; 2026 <a href="https://developdigitally.com">Develop Digitally Limited</a></p>
+    <p class="foot__credits">Examples on this page are illustrations, not customer data. Photographs: <a href="https://commons.wikimedia.org/wiki/File:Vallee-brouillard.jpg">Thomas Bresson</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:Conwy_Estuary_at_dusk_-_geograph.org.uk_-_4556293.jpg">Matt Harrop</a> (CC BY-SA 2.0), Wikimedia Commons.</p>
   </div>
 </footer>
 
-<!-- ── Live feed script ──────────────────────────────────────────────── -->
 <script>
-  const REQUESTS = [
-    { action: "send_refund",        meta: "billing-agent → $4,200 refund",          status: "approved" },
-    { action: "git_push_main",      meta: "code-agent → push to production",         status: "rejected" },
-    { action: "send_campaign",      meta: "marketing-agent → 12,400 recipients",     status: "pending"  },
-    { action: "delete_records",     meta: "cleanup-agent → 8,203 customer records",  status: "rejected" },
-    { action: "approve_invoice",    meta: "ap-agent → Invoice #1042 · $18,500",      status: "approved" },
-    { action: "deploy_contract",    meta: "legal-agent → NDA v3 to ACME Corp",       status: "approved" },
-    { action: "transfer_funds",     meta: "treasury-agent → wire $92,000",           status: "pending"  },
-    { action: "publish_post",       meta: "content-agent → blog post to 40K subs",   status: "approved" },
-    { action: "revoke_access",      meta: "security-agent → 14 user accounts",       status: "rejected" },
-    { action: "update_pricing",     meta: "ops-agent → raise prices 12%",            status: "pending"  },
-    { action: "send_invoice",       meta: "billing-agent → overdue notice to client", status: "approved" },
-    { action: "run_migration",      meta: "db-agent → schema change on prod",        status: "rejected" },
-  ];
-
-  const LABELS = { approved: "Approved", rejected: "Rejected", pending: "Pending" };
-  const MAX_ITEMS = 6;
-  let pool = [...REQUESTS].sort(() => Math.random() - 0.5);
-  let idx = 0;
-
-  function nextItem() {
-    const item = pool[idx % pool.length];
-    idx++;
-    return item;
-  }
-
-  function timeAgo(secs) {
-    if (secs < 5)  return "just now";
-    if (secs < 60) return `${secs}s ago`;
-    return `${Math.floor(secs/60)}m ago`;
-  }
-
-  const list = document.getElementById('feed-list');
-  const items = [];
-  const timestamps = [];
-
-  function addItem() {
-    const data = nextItem();
-    const now = Date.now();
-    items.unshift(data);
-    timestamps.unshift(now);
-
-    if (items.length > MAX_ITEMS) {
-      items.pop();
-      timestamps.pop();
-    }
-
-    renderFeed();
-  }
-
-  function renderFeed() {
-    list.innerHTML = items.map((item, i) => {
-      const secs = Math.floor((Date.now() - timestamps[i]) / 1000);
-      return `
-        <div class="feed-item">
-          <div class="feed-status ${item.status}"></div>
-          <div class="feed-body">
-            <div class="feed-action">${item.action}</div>
-            <div class="feed-meta">${item.meta} · ${timeAgo(secs)}</div>
-          </div>
-          <span class="feed-badge ${item.status}">${LABELS[item.status]}</span>
-        </div>`;
-    }).join('');
-  }
-
-  // Seed with initial items
-  for (let i = 0; i < 5; i++) addItem();
-
-  // Add new item every 3s
-  setInterval(addItem, 3000);
-
-  // Refresh timestamps every 10s
-  setInterval(renderFeed, 10000);
+document.querySelectorAll('[data-cta]').forEach((a) => a.addEventListener('click', () => {
+  if (typeof gtag === 'function') gtag('event', 'book_call_click', { placement: a.dataset.cta });
+}));
 </script>
-
-<!-- GTM engagement tracking: fires on every element tagged data-gtm -->
-<script>
-  document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-gtm]');
-    if (!el || typeof gtag !== 'function') return;
-    gtag('event', el.dataset.gtm, {
-      cta_location: el.dataset.gtmLoc || '',
-      plan: el.dataset.gtmPlan || '',
-      value: el.dataset.gtmValue ? Number(el.dataset.gtmValue) : undefined,
-      currency: el.dataset.gtmValue ? 'USD' : undefined,
-      link_url: el.href || ''
-    });
-  }, true);
-</script>
-
 </body>
 </html>
