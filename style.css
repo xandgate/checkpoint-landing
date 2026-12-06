@@ -2,7 +2,7 @@
 @import url("./tokens.css");
 @import url("./base.css");
 
-:root { --nav-h: 76px; --link-strong: var(--color-accent-deep); }
+:root { --nav-h: 76px; --link-strong: var(--color-accent-deep); --color-signal: oklch(60% 0.23 28); --color-signal-hot: oklch(97% 0.06 85); }
 
 body { font-size: 1.0625rem; }
 h1, h2, h3 { font-weight: var(--display-weight); }
@@ -16,7 +16,12 @@ h1 { line-height: 1.02; }
 
 /* the dusk mark: a disc that goes from the last of the sun to the first of the night */
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-sm); font: 600 1.125rem/1 var(--font-display); letter-spacing: -0.01em; text-decoration: none; }
-.wordmark__dot { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--color-accent-2), var(--color-dusk) 55%, var(--color-accent) 100%); box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-light) 18%, transparent) inset; flex: none; }
+.wordmark__dot { position: relative; width: 16px; height: 16px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 50% 50%, oklch(97% 0.06 85) 0 8%, oklch(74% 0.2 40) 20%, oklch(57% 0.23 28) 40%, oklch(34% 0.15 25) 64%, oklch(15% 0.04 25) 100%);
+  box-shadow: 0 0 0 1.5px oklch(16% 0.012 268), 0 0 0 2.5px oklch(100% 0 0 / 0.16), 0 0 12px 1px oklch(60% 0.23 28 / 0.55);
+  animation: lamp-breathe 5s ease-in-out infinite alternate; }
+.wordmark__dot::after { content: ""; position: absolute; left: 20%; top: 14%; width: 30%; height: 18%; border-radius: 50%; background: oklch(100% 0 0 / 0.38); transform: rotate(-20deg); }
+@keyframes lamp-breathe { to { box-shadow: 0 0 0 1.5px oklch(16% 0.012 268), 0 0 0 2.5px oklch(100% 0 0 / 0.16), 0 0 18px 3px oklch(62% 0.23 28 / 0.7); } }
 
 /* controls: one periwinkle pill, a ghost beside it */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 0.9375rem/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-light) 35%, transparent), 0 1px 2px color-mix(in oklab, var(--color-shade) 30%, transparent); transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
@@ -83,8 +88,8 @@ h1 { line-height: 1.02; }
 .acct__bal { text-align: right; font-size: 0.9375rem; }
 .run__flag { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-inner); background: color-mix(in oklab, var(--color-accent-2) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-2) 28%, transparent); font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
 .run__flag:hover { background: color-mix(in oklab, var(--color-accent-2) 16%, transparent); }
-.run__flag-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent-2); box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent-2) 20%, transparent); flex: none; animation: pulse 2.4s var(--ease-in-out) infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in oklab, var(--color-accent-2) 5%, transparent); } }
+.run__flag-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: radial-gradient(circle, var(--color-signal-hot) 0 10%, oklch(70% 0.21 38) 24%, var(--color-signal) 46%, oklch(30% 0.13 25) 100%); box-shadow: 0 0 0 1px oklch(14% 0.012 268), 0 0 10px 2px oklch(60% 0.23 28 / 0.6); animation: pulse 2.4s var(--ease-in-out) infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 1px oklch(14% 0.012 268), 0 0 16px 4px oklch(60% 0.23 28 / 0.35); } }
 .run__flag-go { margin-left: auto; font-weight: 600; color: var(--color-accent-2); }
 .run__flag-go::after { content: " →"; }
 
@@ -301,13 +306,15 @@ h1 { line-height: 1.02; }
 .tm-dash { stroke-dasharray: 9 7; stroke-linecap: butt; }
 .tm-stn, .tm-int { fill: color-mix(in oklab, var(--color-paper) 70%, transparent); stroke: var(--color-ink); stroke-width: 2.2; }
 .tm-write, .tm-wint { fill: var(--color-ink); }
-.tm-flagged { stroke: var(--color-accent-2); stroke-width: 3; fill: var(--color-accent-2); }
+.tm-bezel { fill: oklch(14% 0.012 268); stroke: oklch(100% 0 0 / 0.2); stroke-width: 1; }
+.tm-glow { transform-box: fill-box; transform-origin: center; animation: tm-glow 2.6s ease-in-out infinite alternate; }
+@keyframes tm-glow { from { opacity: 0.55; transform: scale(0.85); } to { opacity: 1; transform: scale(1.1); } }
 .tm-lbl { font: 500 11px var(--font-body); fill: var(--color-ink-2); }
 .tm-term { font-weight: 600; fill: var(--color-ink); }
-.tm-flag rect { fill: var(--color-accent-2); }
-.tm-flag text { font: 600 10.5px var(--font-body); fill: var(--color-accent-ink); }
+.tm-flag rect { fill: var(--color-signal); }
+.tm-flag text { font: 600 10.5px var(--font-body); fill: oklch(99% 0.01 60); }
 .tm-train { fill: var(--c); stroke: color-mix(in oklab, var(--color-paper) 80%, transparent); stroke-width: 1.5; }
-.tm-train.is-bad { fill: var(--color-accent-2); }
+.tm-train.is-bad { fill: var(--color-signal); }
 .tmap__key { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin: var(--space-xs) 0 0; font-size: var(--text-xs); color: var(--color-muted); }
 .tmap__key span { display: inline-flex; align-items: center; gap: var(--space-xs); }
 .tmap__key i { width: 16px; height: 4px; border-radius: 2px; background: var(--c); }

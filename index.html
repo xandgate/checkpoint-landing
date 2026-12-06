@@ -67,6 +67,10 @@
         <p class="chip"><span class="chip__dot" aria-hidden="true"></span><span class="num">1</span> rule to review</p>
       </div>
       <svg class="tmap__svg" viewBox="0 0 560 270" aria-hidden="true">
+        <defs>
+          <radialGradient id="tm-lamp"><stop offset="0" stop-color="#fff3cf"/><stop offset=".22" stop-color="#ff7a45"/><stop offset=".5" stop-color="#e0191f"/><stop offset=".8" stop-color="#5c0708"/><stop offset="1" stop-color="#1c0303"/></radialGradient>
+          <radialGradient id="tm-glow"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset=".45" stop-color="#ff3b2f" stop-opacity=".18"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+        </defs>
         <g class="tm-lines">
           <path id="tm-b" class="tm-line tm-dash" d="M215 150 L215 52 L345 52" style="--c:var(--tm-amber)"/>
           <path id="tm-c" class="tm-line" d="M215 150 L265 100 L385 100 L435 150 L530 150" style="--c:var(--tm-teal)"/>
@@ -81,7 +85,7 @@
           <circle class="tm-stn" cx="215" cy="52" r="6"/><text class="tm-lbl" x="203" y="56" text-anchor="end">Search help</text>
           <circle class="tm-stn tm-write" cx="345" cy="52" r="6"/><text class="tm-lbl tm-keep" x="345" y="36" text-anchor="middle">Ask the model</text>
           <circle class="tm-stn tm-write" cx="325" cy="100" r="6"/><text class="tm-lbl" x="325" y="86" text-anchor="middle">Store credit</text>
-          <circle class="tm-stn tm-write tm-flagged" cx="345" cy="150" r="7"/><text class="tm-lbl tm-keep" x="345" y="174" text-anchor="middle">Issue refund</text>
+          <circle class="tm-glow" cx="345" cy="150" r="26" fill="url(#tm-glow)"/><circle class="tm-bezel" cx="345" cy="150" r="9.5"/><circle class="tm-lamp" cx="345" cy="150" r="7" fill="url(#tm-lamp)"/><text class="tm-lbl tm-keep" x="345" y="174" text-anchor="middle">Issue refund</text>
           <g class="tm-flag" transform="translate(354 116)"><rect width="34" height="18" rx="5"/><text x="17" y="13" text-anchor="middle">⚑ 14</text></g>
           <circle class="tm-stn tm-write" cx="250" cy="208" r="6"/><text class="tm-lbl" x="250" y="230" text-anchor="middle">Summarize</text>
           <circle class="tm-stn tm-write" cx="345" cy="208" r="6"/><text class="tm-lbl tm-term tm-keep" x="345" y="230" text-anchor="middle">Hand to a person</text>

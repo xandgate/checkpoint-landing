@@ -6,7 +6,12 @@ body { font-size: 1.0625rem; }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-sm); font: 600 1.125rem/1 var(--font-display); letter-spacing: -0.01em; text-decoration: none; }
-.wordmark__dot { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--color-accent-2), var(--color-dusk) 55%, var(--color-accent) 100%); flex: none; }
+.wordmark__dot { position: relative; width: 16px; height: 16px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 50% 50%, oklch(97% 0.06 85) 0 8%, oklch(74% 0.2 40) 20%, oklch(57% 0.23 28) 40%, oklch(34% 0.15 25) 64%, oklch(15% 0.04 25) 100%);
+  box-shadow: 0 0 0 1.5px oklch(16% 0.012 268), 0 0 0 2.5px oklch(100% 0 0 / 0.16), 0 0 12px 1px oklch(60% 0.23 28 / 0.55);
+  animation: lamp-breathe 5s ease-in-out infinite alternate; }
+.wordmark__dot::after { content: ""; position: absolute; left: 20%; top: 14%; width: 30%; height: 18%; border-radius: 50%; background: oklch(100% 0 0 / 0.38); transform: rotate(-20deg); }
+@keyframes lamp-breathe { to { box-shadow: 0 0 0 1.5px oklch(16% 0.012 268), 0 0 0 2.5px oklch(100% 0 0 / 0.16), 0 0 18px 3px oklch(62% 0.23 28 / 0.7); } }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 0.9375rem/1 var(--font-body); text-decoration: none; white-space: nowrap; }
 .btn:hover { background: var(--color-accent-hi); }
 .btn--ghost { background: color-mix(in oklab, var(--color-light) 5%, transparent); color: var(--color-ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-light) 16%, transparent); }
