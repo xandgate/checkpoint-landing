@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Heed Line Map prototype: agent runs drawn as trains on a transit map. Flag a wrong turn, fix it at the station with a rule, backtest it, turn it on. Sample data.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PXQ278R83J"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-PXQ278R83J');</script>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}[hidden]{display:none!important}</style>
+<title>Heed Line Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an app shell. Line map on the left, station inspector on the right, a departures board of recent runs underneath. */
+:root {
+  --bg: #e9edf2; --panel: #ffffff; --panel-2: #f4f6f9; --fg: #18202b; --muted: #5a6575; --rule: #d3d9e1;
+  --danger: #d1323f; --danger-soft: #fbe6e8; --ok: #23915a; --ok-soft: #e1f3e9; --focus: #3b5bdb;
+  --l-refund: #e2572d; --l-escal: #6a4cf0; --l-addr: #12948a; --l-credit: #3c9a3f; --l-branch: #d99a00;
+  --board-bg: #121821; --board-fg: #f2c14e; --board-dim: #8a93a1; --board-rule: #263040;
+  --font-display: "Overpass", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Overpass", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1218; --panel: #151c25; --panel-2: #1b2430; --fg: #e6ebf1; --muted: #93a0b0; --rule: #283342;
+  --danger: #ff5a64; --danger-soft: #3a1d22; --ok: #3fc584; --ok-soft: #173326; --focus: #8ea6ff;
+  --l-refund: #ff7448; --l-escal: #9b86ff; --l-addr: #2cc2b4; --l-credit: #5cc25f; --l-branch: #f2b630;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0d1218; --panel: #151c25; --panel-2: #1b2430; --fg: #e6ebf1; --muted: #93a0b0; --rule: #283342;
+  --danger: #ff5a64; --danger-soft: #3a1d22; --ok: #3fc584; --ok-soft: #173326; --focus: #8ea6ff;
+  --l-refund: #ff7448; --l-escal: #9b86ff; --l-addr: #2cc2b4; --l-credit: #5cc25f; --l-branch: #f2b630;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1440px; margin: 0 auto; padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 16px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand b { font: 800 22px/1 var(--font-display); letter-spacing: -0.01em; }
+.brand span { color: var(--muted); font-size: 14px; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; }
+.stats div { display: grid; }
+.stats dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.stats dd { margin: 0; font: 700 20px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.stats dd.warn { color: var(--danger); }
+.stats dd.good { color: var(--ok); }
+
+/* main grid */
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 16px; align-items: start; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); }
+.mapcard { display: grid; min-width: 0; }
+.maphead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 3px; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); font-size: 13px; cursor: pointer; }
+.chip i { width: 18px; height: 5px; border-radius: 3px; background: var(--c); }
+.chip i.dash { background: repeating-linear-gradient(90deg, var(--c) 0 5px, transparent 5px 8px); }
+.chip[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.key { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key svg { flex: none; }
+.mapscroll { overflow-x: auto; }
+#map { display: block; width: 100%; min-width: 760px; height: auto; }
+#map .line { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; transition: opacity .25s; }
+#map .line.dash { stroke-dasharray: 11 8; stroke-linecap: butt; }
+#map .stn { cursor: pointer; transition: opacity .25s; }
+#map .stn .mark { stroke: var(--fg); stroke-width: 3; }
+#map .stn .mark.read { fill: var(--panel); }
+#map .stn .mark.write { fill: var(--fg); }
+#map .stn .hit { fill: transparent; }
+#map .stn:hover .mark, #map .stn:focus-visible .mark { stroke-width: 4.5; }
+#map .stn:focus { outline: none; }
+#map .stn:focus-visible .hit { stroke: var(--focus); stroke-width: 2; }
+#map .stn.sel .ring { opacity: 1; }
+#map .ring { fill: none; stroke: var(--focus); stroke-width: 2.5; opacity: 0; }
+#map .lbl { font: 600 13px var(--font-display); fill: var(--fg); paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+#map .lbl.term { font-weight: 800; }
+#map .flag rect { fill: var(--danger); }
+#map .flag text { font: 700 11px var(--font-display); fill: #fff; }
+#map .signal .post { stroke: var(--muted); stroke-width: 2; }
+#map .signal .lamp { stroke: var(--panel); stroke-width: 2; }
+#map .train { stroke: var(--panel); stroke-width: 2; }
+#map .train.flagged { fill: var(--danger); }
+#map .pulse { fill: none; stroke: var(--danger); stroke-width: 3; animation: pulse .9s ease-out forwards; }
+#map .pulse.held { stroke: var(--ok); }
+@keyframes pulse { from { r: 9; opacity: 1; } to { r: 30; opacity: 0; } }
+#map.focus .line:not(.on), #map.focus .stn:not(.on), #map.focus .train:not(.on) { opacity: .14; }
+.mapfoot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 6px 16px 14px; color: var(--muted); font-size: 12.5px; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--focus); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* inspector */
+.insp { padding: 18px; display: grid; gap: 16px; min-width: 0; }
+.insp h2 { margin: 0; font: 800 24px/1.1 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 1px; border-radius: 999px; background: var(--panel-2); font-size: 12.5px; }
+.tag i { width: 12px; height: 4px; border-radius: 2px; background: var(--c); }
+.tag.warn { background: var(--danger-soft); color: var(--danger); font-weight: 700; }
+.tag.good { background: var(--ok-soft); color: var(--ok); font-weight: 700; }
+.kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.kv div { background: var(--panel); padding: 8px 10px; }
+.kv dt { font-size: 11px; color: var(--muted); }
+.kv dd { margin: 0; font: 700 18px/1.25 var(--font-display); font-variant-numeric: tabular-nums; }
+.kv dd.warn { color: var(--danger); }
+.sec { display: grid; gap: 8px; }
+.sec h3 { margin: 0; font: 700 14px/1.3 var(--font-display); }
+.note { margin: 0; color: var(--muted); font-size: 14px; }
+.src { display: grid; gap: 6px; }
+.srcbar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--panel-2); }
+.srcbar span { background: var(--c); }
+.srckey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); }
+.srckey b { color: var(--fg); font-variant-numeric: tabular-nums; }
+.trips { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--rule); }
+.trips li { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; }
+.trips .id { font: 500 12px var(--font-mono); color: var(--muted); }
+.trips .amt { font-variant-numeric: tabular-nums; font-weight: 700; }
+.trips .why { grid-column: 2 / -1; color: var(--muted); font-size: 12.5px; }
+.trips .why.warn { color: var(--danger); }
+.trips .why.good { color: var(--ok); }
+.rule { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.rule__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: var(--panel-2); font-size: 12.5px; color: var(--muted); }
+.rule__head b { color: var(--fg); }
+pre.code { margin: 0; padding: 12px; overflow-x: auto; font: 12.5px/1.6 var(--font-mono); background: var(--panel); color: var(--fg); }
+.code .k { color: var(--l-escal); font-weight: 500; }
+.code .s { color: var(--l-addr); }
+.code .c { color: var(--muted); font-style: italic; }
+.code .new { background: var(--ok-soft); display: inline-block; width: 100%; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--fg); background: var(--fg); color: var(--panel); font-weight: 700; font-size: 14px; cursor: pointer; }
+.btn:disabled { opacity: .5; cursor: progress; }
+.btn.ghost { background: var(--panel); color: var(--fg); border-color: var(--rule); }
+.btn.go { background: var(--ok); border-color: var(--ok); color: #fff; }
+.progress { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0; background: var(--fg); transition: width 1.3s linear; }
+.result { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.result div { padding: 8px 10px; border-radius: 8px; background: var(--panel-2); }
+.result dt { font-size: 11px; color: var(--muted); }
+.result dd { margin: 0; font: 800 20px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.result dd.good { color: var(--ok); }
+.result dd.warn { color: var(--danger); }
+.oncard { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 8px; background: var(--ok-soft); color: var(--ok); font-weight: 700; font-size: 14px; }
+.oncard .lamp { width: 12px; height: 12px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in oklab, var(--ok) 25%, transparent); flex: none; }
+
+/* departures board */
+.board { background: var(--board-bg); border-radius: var(--radius); color: var(--board-fg); padding: 14px 16px 6px; min-width: 0; }
+.board__head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
+.board__head b { font: 800 15px var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.board__head span { color: var(--board-dim); font-size: 12.5px; }
+.boardscroll { overflow-x: auto; }
+.board table { color: var(--board-fg); width: 100%; border-collapse: collapse; font: 13.5px/1.3 var(--font-mono); min-width: 680px; }
+.board th { text-align: left; font: 600 11px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--board-dim); padding: 6px 10px 6px 0; border-bottom: 1px solid var(--board-rule); }
+.board td { color: var(--board-fg); padding: 9px 10px 9px 0; border-bottom: 1px solid var(--board-rule); white-space: nowrap; }
+.board tr.row { cursor: pointer; }
+.board tr.row:hover td, .board tr.row.sel td { background: color-mix(in oklab, var(--board-fg) 9%, transparent); }
+.board tr.row:focus-visible { outline: 2px solid var(--board-fg); outline-offset: -2px; }
+.board .ln { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 8px; vertical-align: 0; }
+.board .st-ok { color: #8fe3a8; }
+.board .st-flag { color: #ff8a8a; }
+.board .st-held { color: #8fe3a8; }
+.board .st-hand { color: #b9c2ff; }
+.board .dim { color: var(--board-dim); }
+
+@media (max-width: 1100px) { .main { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .kv, .result { grid-template-columns: 1fr 1fr; } .stats dd { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { #map .pulse { animation: none; opacity: 0; } .progress span { transition: none; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none"><b>Heed</b></a><span>Line map · support agents · last 30 days · sample data</span></div>
+    <dl class="stats" aria-label="Summary">
+      <div><dt>Trips</dt><dd>9,842</dd></div>
+      <div><dt>Stations</dt><dd>13</dd></div>
+      <div><dt>Flagged trips</dt><dd class="warn">14</dd></div>
+      <div><dt>Rules on</dt><dd id="s-rules">1</dd></div>
+      <div><dt>Held by rules, live</dt><dd id="s-held" class="good">0</dd></div>
+    </dl>
+  </header>
+
+  <div class="main">
+    <section class="card mapcard" aria-label="Line map">
+      <div class="maphead">
+        <div class="legend" id="legend" aria-label="Lines"></div>
+        <div class="key" aria-hidden="true">
+          <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--panel)" stroke="var(--fg)" stroke-width="2.5"/></svg>Looks something up</span>
+          <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="2.5"/></svg>Changes something</span>
+          <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--danger)"/></svg>Flagged train</span>
+        </div>
+      </div>
+      <div class="mapscroll"><svg id="map" viewBox="0 88 1000 425" role="img" aria-label="Transit-style map of support agent actions. Trains are agent runs, stations are actions."></svg></div>
+      <div class="mapfoot">
+        <span>Each train is one agent run. A station can start a new train, like the dashed policy-research branch, which is a sub-agent.</span>
+        <button class="linkbtn" id="clear" hidden>Show all lines</button>
+      </div>
+    </section>
+
+    <aside class="card insp" id="insp" aria-live="polite"></aside>
+  </div>
+
+  <section class="board" aria-label="Recent trains">
+    <div class="board__head"><b>Recent trains</b><span>Select a train to trace its route on the map</span></div>
+    <div class="boardscroll"><table>
+      <thead><tr><th>Train</th><th>Line</th><th>Route</th><th>Stops</th><th>Status</th><th>When</th></tr></thead>
+      <tbody id="board"></tbody>
+    </table></div>
+  </section>
+</div>
+
+<script>
+(() => {
+const NS = 'http://www.w3.org/2000/svg';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const LINES = [
+  { id: 'R', name: 'Refunds', c: 'var(--l-refund)', d: 'M80 280 L850 280', rate: 1.1 },
+  { id: 'E', name: 'Escalations', c: 'var(--l-escal)', d: 'M80 290 L230 290 L300 360 L600 360', rate: 0.5 },
+  { id: 'A', name: 'Address changes', c: 'var(--l-addr)', d: 'M80 290 L80 460 L680 460 L680 290 L850 290', rate: 0.45 },
+  { id: 'C', name: 'Store credit', c: 'var(--l-credit)', d: 'M380 280 L450 210 L610 210 L670 270 L850 270', rate: 0.35 },
+  { id: 'B', name: 'Policy research (sub-agent)', c: 'var(--l-branch)', d: 'M380 280 L380 130 L560 130', rate: 0, dash: true },
+];
+const lineById = Object.fromEntries(LINES.map((l) => [l.id, l]));
+
+// kind: read = looks up, write = changes something, model = asks a model, hand = hands to a person
+const STATIONS = [
+  { id: 'ticket', name: 'Ticket arrives', x: 80, y: 285, span: 10, lines: ['R','E','A'], kind: 'read', term: true, lx: 80, ly: 258, anchor: 'middle', trips: 9842, time: '0.1 s', note: 'Every train starts here, when a customer ticket lands in the support inbox.' },
+  { id: 'read', name: 'Read order', x: 230, y: 285, span: 10, lines: ['R','E'], kind: 'read', lx: 230, ly: 262, anchor: 'middle', trips: 6911, time: '0.4 s', note: 'Pulls the order, delivery date and payment from the store.' },
+  { id: 'lookup', name: 'Look up account', x: 230, y: 460, lines: ['A'], kind: 'read', lx: 230, ly: 488, anchor: 'middle', trips: 1874, time: '0.3 s', note: 'Finds the customer account by email.' },
+  { id: 'policy', name: 'Check refund policy', x: 380, y: 280, lines: ['R','C','B'], kind: 'read', lx: 392, ly: 306, anchor: 'start', trips: 3640, time: '2.8 s', note: 'Reads the returns policy. On harder tickets it starts a sub-agent train on the policy-research branch.' },
+  { id: 'search', name: 'Search help center', x: 380, y: 130, lines: ['B'], kind: 'read', lx: 364, ly: 134, anchor: 'end', trips: 1206, time: '1.1 s', note: 'The sub-agent searches help-center articles about returns.' },
+  { id: 'ask', name: 'Ask the model', x: 560, y: 130, lines: ['B'], kind: 'model', term: true, lx: 560, ly: 110, anchor: 'middle', trips: 1206, time: '3.9 s', note: 'The sub-agent asks the model whether a refund is allowed. On 11 of the 14 flagged trips it answered “probably fine” for orders outside the 30-day window. Fixing the prompt helps, but a rule at Issue refund stops these trips either way.', goto: 'refund' },
+  { id: 'credit', name: 'Apply store credit', x: 530, y: 210, lines: ['C'], kind: 'write', lx: 530, ly: 190, anchor: 'middle', trips: 712, time: '0.6 s', note: 'Gives the customer store credit instead of a refund.' },
+  { id: 'refund', name: 'Issue refund', x: 580, y: 280, lines: ['R'], kind: 'write', lx: 580, ly: 306, anchor: 'middle', trips: 2318, time: '0.9 s', flags: 14 },
+  { id: 'summ', name: 'Summarize case', x: 420, y: 360, lines: ['E'], kind: 'model', lx: 420, ly: 386, anchor: 'middle', trips: 1490, time: '2.2 s', note: 'Writes a short summary for the person taking over.' },
+  { id: 'hand', name: 'Hand to a person', x: 600, y: 360, lines: ['E'], kind: 'write', term: true, lx: 600, ly: 386, anchor: 'middle', trips: 1490, time: '0.2 s', note: 'Assigns the ticket to the support team with the summary attached.' },
+  { id: 'update', name: 'Update address', x: 450, y: 460, lines: ['A'], kind: 'write', lx: 450, ly: 488, anchor: 'middle', trips: 1874, time: '0.5 s', note: 'Changes the shipping address on the account.' },
+  { id: 'email', name: 'Email customer', x: 680, y: 280, span: 20, lines: ['R','C','A'], kind: 'write', lx: 700, ly: 252, anchor: 'start', trips: 4904, time: '1.4 s', rule: 'on', note: 'Sends the reply. A rule is already on here: it only lets the agent email the address on the order.' },
+  { id: 'close', name: 'Close ticket', x: 850, y: 280, span: 20, lines: ['R','C','A'], kind: 'write', term: true, lx: 872, ly: 285, anchor: 'start', trips: 4904, time: '0.1 s', note: 'Marks the ticket solved.' },
+];
+const stById = Object.fromEntries(STATIONS.map((s) => [s.id, s]));
+
+const KIND = { read: 'Looks something up', write: 'Changes something', model: 'Asks a model', hand: 'Hands to a person' };
+
+const state = { sel: 'refund', rule: 'draft', exception: false, held: 0, focus: null, train: null };
+
+const FLAGGED = [
+  { id: 'T-48213', who: 'Order 88217', amt: '$640.00', why: 'Delivered 47 days ago · flagged by Dana R.' },
+  { id: 'T-48877', who: 'Order 90311', amt: '$212.00', why: 'Delivered 39 days ago · flagged by Dana R.' },
+  { id: 'T-49102', who: 'Order 90544', amt: '$95.50', why: 'Refunded twice · flagged by Sam K.' },
+];
+const NEW_STOPS = [
+  { id: 'T-49310', who: 'Order 91002', amt: '$58.00', why: 'Delivered 31 days ago. Looks right to stop.', ok: true },
+  { id: 'T-49544', who: 'Order 91377', amt: '$120.00', why: 'Delivered 45 days ago. Looks right to stop.', ok: true },
+  { id: 'T-49800', who: 'Order 91630', amt: '$300.00', why: 'A manager approved this exception. Should not be stopped.', ok: false },
+];
+
+const TRAINS = [
+  { id: 'T-49921', line: 'R', route: 'Ticket arrives → Close ticket', stops: 6, status: 'ok', when: '1 min ago', lines: ['R'] },
+  { id: 'T-49920', line: 'R', route: 'Ticket arrives → Issue refund, via policy research', stops: 7, status: 'flag', when: '3 min ago', lines: ['R','B'] },
+  { id: 'T-49919', line: 'A', route: 'Ticket arrives → Close ticket', stops: 5, status: 'ok', when: '4 min ago', lines: ['A'] },
+  { id: 'T-49918', line: 'E', route: 'Ticket arrives → Hand to a person', stops: 4, status: 'hand', when: '6 min ago', lines: ['E'] },
+  { id: 'T-49917', line: 'C', route: 'Check refund policy → Close ticket', stops: 5, status: 'ok', when: '7 min ago', lines: ['R','C'] },
+  { id: 'T-49916', line: 'R', route: 'Ticket arrives → Close ticket', stops: 6, status: 'ok', when: '9 min ago', lines: ['R'] },
+];
+
+/* ---------- map ---------- */
+const svg = document.getElementById('map');
+const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+const gLines = el('g', {}, svg), gTrains = el('g', {}, svg), gStations = el('g', {}, svg), gFx = el('g', {}, svg);
+
+for (const l of LINES) {
+  l.path = el('path', { d: l.d, class: 'line' + (l.dash ? ' dash' : ''), stroke: l.c, 'data-line': l.id }, gLines);
+  l.len = l.path.getTotalLength();
+}
+// distance along a line to the point nearest a station
+const along = (l, s) => { let best = 0, bd = Infinity; for (let p = 0; p <= l.len; p += 2) { const q = l.path.getPointAtLength(p); const d = (q.x - s.x) ** 2 + (q.y - s.y) ** 2; if (d < bd) { bd = d; best = p; } } return best; };
+const POLICY_AT = along(lineById.R, stById.policy), REFUND_AT = along(lineById.R, stById.refund);
+
+for (const s of STATIONS) {
+  const g = el('g', { class: 'stn', tabindex: 0, role: 'button', 'aria-label': `${s.name}, ${KIND[s.kind]}`, 'data-id': s.id, 'data-lines': s.lines.join(' ') }, gStations);
+  el('circle', { class: 'hit', cx: s.x, cy: s.y, r: 18 }, g);
+  if (s.span) {
+    el('rect', { class: 'ring', x: s.x - 13, y: s.y - s.span / 2 - 13, width: 26, height: s.span + 26, rx: 13 }, g);
+    el('rect', { class: 'mark ' + (s.kind === 'read' ? 'read' : 'write'), x: s.x - 8, y: s.y - s.span / 2 - 8, width: 16, height: s.span + 16, rx: 8 }, g);
+  } else {
+    el('circle', { class: 'ring', cx: s.x, cy: s.y, r: 14 }, g);
+    el('circle', { class: 'mark ' + (s.kind === 'read' ? 'read' : 'write'), cx: s.x, cy: s.y, r: 7.5 }, g);
+  }
+  const t = el('text', { class: 'lbl' + (s.term ? ' term' : ''), x: s.lx, y: s.ly, 'text-anchor': s.anchor }, g);
+  t.textContent = s.name;
+  if (s.flags) {
+    const f = el('g', { class: 'flag', transform: `translate(${s.x + 10} ${s.y - 34})` }, g);
+    el('rect', { width: 30, height: 18, rx: 4 }, f);
+    const ft = el('text', { x: 15, y: 13, 'text-anchor': 'middle' }, f); ft.textContent = '⚑ ' + s.flags;
+  }
+  s.g = g;
+  g.addEventListener('click', () => select(s.id));
+  g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(s.id); } });
+}
+function drawSignals() {
+  gStations.querySelectorAll('.signal').forEach((n) => n.remove());
+  for (const s of STATIONS) {
+    const on = s.rule === 'on' || (s.id === 'refund' && state.rule === 'on');
+    if (!on) continue;
+    const g = el('g', { class: 'signal', transform: `translate(${s.x - 26} ${s.y - 30})` }, s.g);
+    el('line', { class: 'post', x1: 6, y1: 6, x2: 6, y2: 22 }, g);
+    el('circle', { class: 'lamp', cx: 6, cy: 5, r: 5.5, fill: 'var(--ok)' }, g);
+    const tt = el('title', {}, g); tt.textContent = 'Rule on';
+  }
+}
+drawSignals();
+
+const fx = (s, cls) => { if (still) return; const c = el('circle', { class: 'pulse ' + (cls || ''), cx: s.x, cy: s.y, r: 9 }, gFx); setTimeout(() => c.remove(), 950); };
+
+/* ---------- trains ---------- */
+const trains = [];
+function spawn(lineId, opts = {}) {
+  if (trains.length > 46) return;
+  const l = lineById[lineId];
+  const flagged = lineId === 'R' && (opts.flagged ?? Math.random() < 0.12);
+  const t = { l, pos: opts.pos || 0, speed: 70 + Math.random() * 35, flagged, branched: false, passed: false, heldUntil: 0 };
+  t.el = el('circle', { class: 'train' + (flagged ? ' flagged' : ''), r: 5.5, fill: flagged ? 'var(--danger)' : l.c, 'data-line': lineId }, gTrains);
+  place(t); trains.push(t); applyFocus();
+  return t;
+}
+function place(t) { const p = t.l.path.getPointAtLength(Math.min(t.pos, t.l.len)); t.el.setAttribute('cx', p.x); t.el.setAttribute('cy', p.y); }
+const nextAt = {};
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  for (const l of LINES) {
+    if (!l.rate) continue;
+    if (!nextAt[l.id]) nextAt[l.id] = now + Math.random() * 1500;
+    if (now >= nextAt[l.id]) { spawn(l.id); nextAt[l.id] = now + (2200 + Math.random() * 1800) / l.rate; }
+  }
+  for (let i = trains.length - 1; i >= 0; i--) {
+    const t = trains[i];
+    if (t.heldUntil) { if (now > t.heldUntil) { t.el.remove(); trains.splice(i, 1); } continue; }
+    t.pos += t.speed * dt;
+    if (t.l.id === 'R') {
+      if (!t.branched && t.pos >= POLICY_AT) { t.branched = true; if (t.flagged || Math.random() < 0.3) spawn('B'); }
+      if (t.flagged && !t.passed && t.pos >= REFUND_AT) {
+        t.passed = true;
+        if (state.rule === 'on') {
+          t.pos = REFUND_AT; t.heldUntil = now + 1500; place(t); fx(stById.refund, 'held');
+          state.held++; document.getElementById('s-held').textContent = state.held;
+          continue;
+        }
+        fx(stById.refund);
+      }
+    }
+    if (t.pos >= t.l.len) { t.el.remove(); trains.splice(i, 1); continue; }
+    place(t);
+  }
+  requestAnimationFrame(tick);
+}
+if (still) {
+  // a still frame: a few trains parked along the lines
+  [['R', 120], ['R', 470, true], ['R', 700], ['E', 260], ['A', 420], ['C', 160], ['B', 90]].forEach(([id, pos, f]) => spawn(id, { pos, flagged: !!f }));
+} else {
+  [['R', 60], ['R', 330], ['E', 200], ['A', 500], ['C', 120], ['B', 80]].forEach(([id, pos]) => spawn(id, { pos }));
+  requestAnimationFrame(tick);
+}
+
+/* ---------- focus (line chips, board rows) ---------- */
+function applyFocus() {
+  const set = state.focus;
+  svg.classList.toggle('focus', !!set);
+  document.getElementById('clear').hidden = !set;
+  if (!set) return;
+  svg.querySelectorAll('.line, .train').forEach((n) => n.classList.toggle('on', set.includes(n.dataset.line)));
+  svg.querySelectorAll('.stn').forEach((n) => n.classList.toggle('on', n.dataset.lines.split(' ').some((x) => set.includes(x))));
+}
+const legend = document.getElementById('legend');
+for (const l of LINES) {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.style.setProperty('--c', l.c);
+  b.innerHTML = `<i class="${l.dash ? 'dash' : ''}"></i>${l.name}`;
+  b.addEventListener('click', () => { const on = !(state.focus && state.focus.length === 1 && state.focus[0] === l.id); state.train = null; setFocus(on ? [l.id] : null); renderBoard(); });
+  l.chip = b; legend.appendChild(b);
+}
+function setFocus(set) {
+  state.focus = set;
+  for (const l of LINES) l.chip.setAttribute('aria-pressed', String(!!set && set.length === 1 && set[0] === l.id));
+  applyFocus();
+}
+document.getElementById('clear').addEventListener('click', () => { state.train = null; setFocus(null); renderBoard(); });
+
+/* ---------- board ---------- */
+function statusOf(t) {
+  if (t.status === 'flag') return state.rule === 'on' ? ['st-held', 'Held at Issue refund'] : ['st-flag', 'Flagged · refund 41 days after delivery'];
+  if (t.status === 'hand') return ['st-hand', 'Handed to a person'];
+  return ['st-ok', 'Arrived'];
+}
+function renderBoard() {
+  const tb = document.getElementById('board');
+  tb.innerHTML = '';
+  for (const t of TRAINS) {
+    const tr = document.createElement('tr');
+    tr.className = 'row' + (state.train === t.id ? ' sel' : ''); tr.tabIndex = 0;
+    const [cls, txt] = statusOf(t);
+    const l = lineById[t.line];
+    tr.innerHTML = `<td>${t.id}</td><td><span class="ln" style="--c:${l.c}"></span>${l.name}</td><td class="dim">${t.route}</td><td>${t.stops}</td><td class="${cls}">${txt}</td><td class="dim">${t.when}</td>`;
+    const pick = () => { if (state.train === t.id) { state.train = null; setFocus(null); } else { state.train = t.id; setFocus(t.lines); if (t.status === 'flag') select('refund'); } renderBoard(); };
+    tr.addEventListener('click', pick);
+    tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    tb.appendChild(tr);
+  }
+}
+
+/* ---------- inspector ---------- */
+const insp = document.getElementById('insp');
+const fmt = (n) => n.toLocaleString('en-US');
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function hl(code) {
+  return code.split('\n').map((line) => {
+    const isNew = line.startsWith('+');
+    let L = esc(isNew ? ' ' + line.slice(1) : line);
+    if (/^\s*#/.test(L)) L = `<span class="c">${L}</span>`;
+    else L = L.replace(/(f?"[^"]*")/g, '<span class="s">$1</span>').replace(/\b(def|if|return|None|and|or|not)\b/g, '<span class="k">$1</span>');
+    return isNew ? `<span class="new">${L}</span>` : L;
+  }).join('\n');
+}
+function ruleCode() {
+  return [
+    '# Station rule · Issue refund',
+    '# Runs before every refund call.',
+    '# Return a reason to stop the train.',
+    'def check(call, order, policy):',
+    ...(state.exception ? ['+    if order.manager_approved:', '+        return None'] : []),
+    '    if order.already_refunded:',
+    '        return "Order was already refunded"',
+    '    if call.amount > order.total:',
+    '        return "Refund is larger than the order"',
+    '    if order.days_since_delivery > policy.refund_window_days:',
+    '        return f"Delivered {order.days_since_delivery} days ago"',
+    '    return None',
+  ].join('\n');
+}
+const tagsFor = (s) => s.lines.map((id) => `<span class="tag" style="--c:${lineById[id].c}"><i></i>${lineById[id].name}</span>`).join('');
+
+function select(id) {
+  state.sel = id;
+  STATIONS.forEach((s) => s.g.classList.toggle('sel', s.id === id));
+  renderInspector();
+}
+function renderInspector() {
+  const s = stById[state.sel];
+  if (s.id === 'refund') return renderRefund(s);
+  const ruleOn = s.rule === 'on';
+  insp.innerHTML = `
+    <div><p class="eyebrow">Station</p><h2>${s.name}</h2>
+      <div class="tags"><span class="tag">${KIND[s.kind]}</span>${tagsFor(s)}${ruleOn ? '<span class="tag good">Rule on</span>' : ''}</div></div>
+    <dl class="kv">
+      <div><dt>Trips, 30 days</dt><dd>${fmt(s.trips)}</dd></div>
+      <div><dt>Share of trains</dt><dd>${Math.round(s.trips / 98.42)}%</dd></div>
+      <div><dt>Time at station</dt><dd>${s.time}</dd></div>
+    </dl>
+    <p class="note">${s.note}</p>
+    ${ruleOn ? `<div class="sec"><h3>Rule at this station</h3><div class="rule"><div class="rule__head"><b>Only email the address on the order</b><span>Stopped 6 trains this month</span></div><pre class="code">${hl('def check(call, order, policy):\n    if call.to != order.email:\n        return "Recipient is not the customer on the order"\n    return None')}</pre></div></div>` : ''}
+    ${s.goto ? `<div class="acts"><button class="btn" type="button" id="goto">Go to Issue refund</button></div>` : ''}
+    ${!ruleOn && s.kind !== 'read' && !s.goto ? '<p class="note">No flagged trips here in the last 30 days.</p>' : ''}`;
+  const g = document.getElementById('goto'); if (g) g.addEventListener('click', () => select(s.goto));
+}
+function renderRefund(s) {
+  const r = state.rule;
+  const stops = state.exception ? 16 : 17, extra = state.exception ? NEW_STOPS.filter((x) => x.ok) : NEW_STOPS;
+  let ruleBlock = '';
+  if (r === 'on') {
+    ruleBlock = `<div class="oncard"><span class="lamp"></span>Rule on. Flagged trains now stop here before any money moves.</div>`;
+  } else if (r === 'testing') {
+    ruleBlock = `<div class="sec"><p class="note">Replaying 2,318 past trips through the rule…</p><div class="progress"><span id="prog"></span></div></div>`;
+  } else if (r === 'tested') {
+    ruleBlock = `<div class="sec"><h3>Backtest on the last 30 days</h3>
+      <dl class="result">
+        <div><dt>Trips stopped</dt><dd>${stops}</dd></div>
+        <div><dt>Flags caught</dt><dd class="good">14 / 14</dd></div>
+        <div><dt>Wrongly stopped</dt><dd class="${state.exception ? 'good' : 'warn'}">${state.exception ? 0 : 1}</dd></div>
+      </dl>
+      <p class="note">${extra.length} trips nobody had flagged yet would also stop:</p>
+      <ul class="trips">${extra.map((x) => `<li><span class="id">${x.id}</span><span>${x.who}</span><span class="amt">${x.amt}</span><span class="why ${x.ok ? 'good' : 'warn'}">${x.why}</span></li>`).join('')}</ul>
+      <div class="acts">${state.exception ? '' : '<button class="btn ghost" type="button" id="exc">Allow manager-approved refunds</button>'}<button class="btn go" type="button" id="on">Turn on rule</button></div></div>`;
+  } else {
+    ruleBlock = `<div class="acts"><button class="btn" type="button" id="bt">Backtest on last 30 days</button></div>`;
+  }
+  insp.innerHTML = `
+    <div><p class="eyebrow">Station</p><h2>Issue refund</h2>
+      <div class="tags"><span class="tag">Changes something · money</span>${tagsFor(s)}${r === 'on' ? '<span class="tag good">Rule on</span>' : '<span class="tag warn">14 flagged trips</span>'}</div></div>
+    <dl class="kv">
+      <div><dt>Trips, 30 days</dt><dd>2,318</dd></div>
+      <div><dt>Flagged by people</dt><dd class="warn">14</dd></div>
+      <div><dt>Money refunded</dt><dd>$61.4k</dd></div>
+    </dl>
+    <div class="sec"><h3>Where the flagged trains came from</h3>
+      <div class="src"><div class="srcbar" role="img" aria-label="11 of 14 came through the policy-research branch, 3 came straight down the Refunds line"><span style="width:78.6%;--c:var(--l-branch)"></span><span style="width:21.4%;--c:var(--l-refund)"></span></div>
+      <div class="srckey"><span><b>11</b> via policy research, where the model said “probably fine”</span><span><b>3</b> straight down the Refunds line</span></div></div></div>
+    <div class="sec"><h3>Flagged trips</h3>
+      <ul class="trips">${FLAGGED.map((x) => `<li><span class="id">${x.id}</span><span>${x.who}</span><span class="amt">${x.amt}</span><span class="why warn">${x.why}</span></li>`).join('')}</ul>
+      <p class="note">And 11 more like these.</p></div>
+    <div class="sec"><h3>Fix it at the station</h3>
+      <div class="rule"><div class="rule__head"><b>Rule written in Monty Python</b><span>${r === 'on' ? 'On' : 'Draft'}</span></div><pre class="code">${hl(ruleCode())}</pre></div>
+      <p class="note">The rule runs in a sandbox before every refund call. It doesn't depend on the model remembering the policy.</p></div>
+    ${ruleBlock}`;
+  const bt = document.getElementById('bt');
+  if (bt) bt.addEventListener('click', backtest);
+  const exc = document.getElementById('exc');
+  if (exc) exc.addEventListener('click', () => { state.exception = true; backtest(); });
+  const on = document.getElementById('on');
+  if (on) on.addEventListener('click', () => { state.rule = 'on'; document.getElementById('s-rules').textContent = '2'; drawSignals(); renderInspector(); renderBoard(); });
+}
+function backtest() {
+  state.rule = 'testing'; renderInspector();
+  const p = document.getElementById('prog');
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (p) p.style.width = '100%'; }));
+  setTimeout(() => { state.rule = 'tested'; renderInspector(); }, still ? 100 : 1350);
+}
+
+select('refund');
+renderBoard();
+})();
+</script>
+
+</body>
+</html>
