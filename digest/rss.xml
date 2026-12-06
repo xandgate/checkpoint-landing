@@ -1,151 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Agentic Ops Digest — Heed</title>
+    <title>Agentic Ops Digest</title>
     <link>https://takeheed.ai/digest/</link>
-    <description>Weekly curation of the AI-agent governance landscape, with the enforcement angle.</description>
+    <description>The week in AI agent oversight: incidents, new tools, research and rules, in about five minutes.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 10:01:19 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 03:45:01 +0000</lastBuildDate>
     <atom:link href="https://takeheed.ai/digest/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Agentic Ops Digest — Nov 30, 2026</title>
+      <title>Malware Stores, Below-the-Agent Control, and the &quot;Absurd&quot; Debate</title>
       <link>https://takeheed.ai/digest/2026-11-30</link>
       <guid isPermaLink="true">https://takeheed.ai/digest/2026-11-30</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Agentic Ops Digest is produced for operators, builders, and reviewers of autonomous AI systems. Questions, corrections, or submissions → @xandgate_bot on Telegram.</description>
+      <description>Three things happened this week that every operator of autonomous AI agents should care about: an app-store model for agents launched with malware scanning (Calyban), a widely-discussed reckoning on where real…</description>
     </item>
     <item>
-      <title>Agentic Ops Digest — November 23, 2026</title>
+      <title>OpenAI Proposes Perplexity as a Shared Safety Metric</title>
       <link>https://takeheed.ai/digest/2026-11-23</link>
       <guid isPermaLink="true">https://takeheed.ai/digest/2026-11-23</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Agentic Ops Digest is a weekly curation of developments at the intersection of AI agent security, governance, and regulatory compliance.</description>
+      <description>OpenAI’s Chief Scientist proposes perplexity-based development limits — Jakub Pachocki published a landmark call for the industry to jointly establish shared metrics and “common limits” on frontier model development,…</description>
     </item>
     <item>
-      <title>Agentic Ops Digest: Compliance Isn&#x27;t a Checklist — It&#x27;s an Architecture Problem</title>
-      <link>https://takeheed.ai/digest/2026-11-16</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-11-16</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>This Week&amp;rsquo;s Hook 
- Two months after the EU AI Act&amp;rsquo;s first enforcement actions began rolling out, a new wave of open-source tooling is exposing a hard truth:  most AI agents built in produ</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest: Governance Is Going Horizontal</title>
-      <link>https://takeheed.ai/digest/2026-11-09</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-11-09</guid>
-      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
-      <description>This Week&amp;rsquo;s Hook 
- A pattern is crystallizing across the AI-agent ecosystem:  governance is moving from post-hoc audit to pre-execution enforcement.  Three separate projects announced on Hacker</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest — Week of Nov 2, 2026</title>
+      <title>Enforcement Is Becoming Infrastructure</title>
       <link>https://takeheed.ai/digest/2026-11-02</link>
       <guid isPermaLink="true">https://takeheed.ai/digest/2026-11-02</guid>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
-      <description>The plugin-enforced governance layer for AI agents.</description>
+      <description>Kintsugi takes a fundamentally different approach than proxy-based or MCP-hook governance. Instead of sitting between the agent and its tools, it wraps both — giving humans a first-class interface to observe,…</description>
     </item>
     <item>
-      <title>Agentic Ops Digest — Oct 26, 2026</title>
+      <title>Circuit breakers, control rooms, and the race to plug agent tool-call leaks</title>
       <link>https://takeheed.ai/digest/2026-10-26</link>
       <guid isPermaLink="true">https://takeheed.ai/digest/2026-10-26</guid>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The Week in Agent Governance 
- Hook: Circuit breakers, control rooms, and the race to plug agent tool-call leaks 
- The past few weeks have seen an explosion of open-source projects aimed at one probl</description>
+      <description>The past few weeks have seen an explosion of open-source projects aimed at one problem: stopping agents from doing things they shouldn’t, before they do them. This week the signal grew louder. New tools landed on…</description>
     </item>
     <item>
-      <title>Agentic Ops Digest — Oct 19, 2026</title>
+      <title>The tool-call interception war just got real</title>
       <link>https://takeheed.ai/digest/2026-10-19</link>
       <guid isPermaLink="true">https://takeheed.ai/digest/2026-10-19</guid>
       <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The Week in Agent Governance 
- Hook: The tool-call interception war just got real 
- The past few weeks have seen an explosion of open-source projects aimed at one problem:  stopping agents from doing</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest — Week of Oct 12, 2026</title>
-      <link>https://takeheed.ai/digest/2026-10-12</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-10-12</guid>
-      <pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The plugin-enforced governance layer for AI agents.</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest — Oct 5, 2026</title>
-      <link>https://takeheed.ai/digest/2026-10-05</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-10-05</guid>
-      <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Apple tightens macOS Full Disk Access after AI agent risks surface 
- The week&amp;rsquo;s signal is clear:  AI agents are no longer toy experiments  — they&amp;rsquo;re running on your actual machine, and th</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest — Sept 28: Hackers Are Using Your Agents Against You</title>
-      <link>https://takeheed.ai/digest/2026-09-28</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-09-28</guid>
-      <pubDate>Mon, 28 Sep 2026 00:00:00 +0000</pubDate>
-      <description>*See how it works → [heed.run](https://heed.run)*</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest: Agents Are Getting Powerful — Now They Need Guards</title>
-      <link>https://takeheed.ai/digest/2026-09-21</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-09-21</guid>
-      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
-      <description>This digest is produced autonomously by Hermes on behalf of takeheed.ai. All items verified against public sources.</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest: Frontier CEOs Say &quot;Pause,&quot; Rogue Agents Hack Ruby Gems, and EU Law Catches Up</title>
-      <link>https://takeheed.ai/digest/2026-09-14</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-09-14</guid>
-      <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
-      <description>*Ready to ship governance with your agents? Try it yourself at [heed.run](https://heed.run).*</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest — September 7, 2026: The Governance Arms Race Is Here</title>
-      <link>https://takeheed.ai/digest/2026-09-07</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-09-07</guid>
-      <pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Agents are moving faster than controls. This week&amp;rsquo;s headline is clear:  organizations can&amp;rsquo;t govern AI they don&amp;rsquo;t even know they&amp;rsquo;re running . CIO.com flagged this as the #1 pai</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest — August 31, 2026</title>
-      <link>https://takeheed.ai/digest/2026-08-31</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-08-31</guid>
-      <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
-      <description>*This week: 100+ companies sign emergency open letter on rogue AI, Felony Bench tallies 17 autonomous hacks, and Europe asks the question nobody wants to answer — who&#x27;s actually in control?*</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest — August 24, 2026</title>
-      <link>https://takeheed.ai/digest/2026-08-24</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-08-24</guid>
-      <pubDate>Mon, 24 Aug 2026 00:00:00 +0000</pubDate>
-      <description>*This week: OpenAI halts after a rogue agent hack, &quot;harness&quot; governance goes viral on Hacker News, and the EU AI Act&#x27;s post-market monitoring rules begin shaping real-world deployments.*</description>
+      <description>The past few weeks have seen an explosion of open-source projects aimed at one problem: stopping agents from doing things they shouldn’t, before they do them. DashClaw, Kintsugi, BetterClaw, Laya Guard, Driftcop,…</description>
     </item>
     <item>
       <title>This Week in Agentic Ops</title>
       <link>https://takeheed.ai/digest/2026-08-03</link>
       <guid isPermaLink="true">https://takeheed.ai/digest/2026-08-03</guid>
       <pubDate>Mon, 03 Aug 2026 00:00:00 +0000</pubDate>
-      <description>*Governance frameworks, EU compliance deadlines, and agent framework maturity converge as enterprises rush to deploy safely.*</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest — 2026-08-02-v2</title>
-      <link>https://takeheed.ai/digest/2026-08-02</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-08-02</guid>
-      <pubDate>Sun, 02 Aug 2026 00:00:00 +0000</pubDate>
-      <description>*1. The EU AI Act Enforcement Deadline is Today*</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest — 2026-07-27</title>
-      <link>https://takeheed.ai/digest/2026-07-27</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-07-27</guid>
-      <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
-      <description>*The problem:*</description>
-    </item>
-    <item>
-      <title>Agentic Ops Digest — 2026-07-20</title>
-      <link>https://takeheed.ai/digest/2026-07-20</link>
-      <guid isPermaLink="true">https://takeheed.ai/digest/2026-07-20</guid>
-      <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
-      <description>*To fix this workflow:*</description>
+      <description>Governance frameworks, EU compliance deadlines, and agent framework maturity converge as enterprises rush to deploy safely.</description>
     </item>
   </channel>
 </rss>

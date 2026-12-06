@@ -330,4 +330,4 @@ pre.code .c { color: var(--color-muted); font-style: italic; }
 .pane__meta.is-ok::before { content: "✓ "; }
 .acts-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
 .acts-row .book__btn { margin-top: 0; }
-@media (max-width: 40rem) { .tally--pane { grid-template-columns: 1fr 1fr 1fr; } .tm-lbl { font-size: 12px; } }
+@media (max-width: 40rem) { .tally--pane { grid-template-columns: 1fr 1fr 1fr; } .tm-lbl { font-size: 15px; } .tm-lbl:not(.tm-keep) { display: none; } }

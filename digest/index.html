@@ -1,133 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agentic Ops Digest — Heed</title>
-  <meta name="description" content="Weekly curation of the AI-agent governance landscape, with the enforcement angle." />
-  <link rel="alternate" type="application/rss+xml" title="Agentic Ops Digest" href="https://takeheed.ai/digest/rss.xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-:root {
-  --bg:#080808; --surface:#101010; --surface-2:#161616; --border:#1f1f1f;
-  --border-2:#2a2a2a; --text:#f0f0f0; --muted:#606060; --muted-2:#888;
-  --accent:#4ade80; --accent-dim:rgba(74,222,128,.08); --code-bg:#0c0c0c;
-  --radius:8px;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;
-     font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.container{max-width:760px;margin:0 auto;padding:0 24px}
-nav{border-bottom:1px solid var(--border);background:rgba(8,8,8,.85);backdrop-filter:blur(12px)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-size:1.1rem;font-weight:700;color:var(--text);text-decoration:none}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;gap:24px}
-.nav-links a{font-size:.88rem;color:var(--muted-2);text-decoration:none}
-.nav-links a:hover{color:var(--text)}
-.label{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.1em;
-       text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-.issue-date{color:var(--muted);font-size:.85rem;margin-bottom:32px;font-family:'JetBrains Mono',monospace}
-h1{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
-.deck{color:var(--muted-2);font-style:italic;margin-bottom:40px}
-.prose{padding:48px 0 32px}
-.prose h2{font-size:1.4rem;font-weight:700;letter-spacing:-.02em;margin:48px 0 16px;
-          padding-bottom:10px;border-bottom:1px solid var(--border)}
-.prose h3{font-size:1.1rem;font-weight:600;margin:32px 0 10px}
-.prose p{color:var(--muted-2);line-height:1.75;margin-bottom:16px}
-.prose a{color:var(--accent);text-decoration:none}
-.prose a:hover{text-decoration:underline}
-.prose ul,.prose ol{margin:0 0 16px 24px;color:var(--muted-2)}
-.prose li{margin-bottom:6px;line-height:1.7}
-.prose blockquote{border-left:3px solid var(--accent);background:var(--accent-dim);
-                  padding:14px 18px;border-radius:0 var(--radius) var(--radius) 0;
-                  margin:0 0 16px;color:var(--muted-2)}
-.prose code{font-family:'JetBrains Mono',monospace;font-size:.85em;background:var(--code-bg);
-            border:1px solid var(--border);border-radius:4px;padding:2px 6px;color:#a7f3d0}
-.prose pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);
-           padding:16px;overflow-x:auto;margin-bottom:16px}
-.prose pre code{border:none;padding:0;background:transparent}
-.prose table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:.9rem}
-.prose th{text-align:left;color:var(--text);font-weight:600;border-bottom:1px solid var(--border-2);padding:8px 12px 8px 0}
-.prose td{color:var(--muted-2);border-bottom:1px solid var(--border);padding:8px 12px 8px 0}
-.cta{background:var(--surface);border:1px solid var(--border);border-radius:14px;
-     padding:28px;margin:24px 0 80px;display:flex;justify-content:space-between;
-     align-items:center;gap:24px;flex-wrap:wrap}
-.cta h3{font-size:1.05rem;margin-bottom:4px}
-.cta p{font-size:.85rem;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;font-size:.9rem;font-weight:600;
-     padding:10px 20px;border-radius:var(--radius);text-decoration:none;
-     background:var(--accent);color:#000;white-space:nowrap}
-.btn:hover{opacity:.9}
-.issue-list{list-style:none;padding:8px 0 80px}
-.issue-list li{border-bottom:1px solid var(--border);padding:20px 0;display:flex;
-               justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.issue-list a{color:var(--text);text-decoration:none;font-weight:600;font-size:1.05rem}
-.issue-list a:hover{color:var(--accent)}
-.issue-list .meta{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.8rem}
-.hero{padding:80px 0 24px}
-.hero p{margin-top:12px;max-width:560px}
-footer{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--muted);font-size:.82rem}
-footer a{color:var(--muted-2);text-decoration:none}
-@media (max-width:640px){.cta{flex-direction:column;align-items:flex-start}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PXQ278R83J"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-PXQ278R83J');</script>
+<title>Agentic Ops Digest</title>
+<meta name="description" content="The week in AI agent oversight: incidents, new tools, research and rules, in about five minutes.">
+<link rel="canonical" href="https://takeheed.ai/digest/">
+<meta property="og:title" content="Agentic Ops Digest">
+<meta property="og:description" content="The week in AI agent oversight: incidents, new tools, research and rules, in about five minutes.">
+<meta property="og:url" content="https://takeheed.ai/digest/">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Agentic Ops Digest" href="https://takeheed.ai/digest/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/digest/digest.css">
 </head>
-<body>
-<nav><div class="container nav-inner">
-  <a class="logo" href="/">heed<span>.</span></a>
-  <div class="nav-links">
-    <a href="/">Product</a>
-    <a href="/digest/">Digest</a>
-    <a href="https://takeheed.ai/#pricing">Pricing</a>
-  </div>
-</div></nav>
-<main class="container">
-
-<div class="hero">
-  <span class="label">The Heed Digest</span>
+<body class="index">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container top__in">
+  <a class="wordmark" href="/digest/"><span class="wordmark__dot" aria-hidden="true"></span>Agentic Ops Digest</a>
+  <nav aria-label="Main"><a href="/digest/" aria-current="page">Archive</a><a href="/digest/rss.xml">RSS</a><a href="/">Heed</a></nav>
+</div></header>
+<main id="main">
+<section class="mast"><div class="container">
   <h1>Agentic Ops Digest</h1>
-  <p>Weekly curation of the AI-agent governance landscape — new tools, incidents,
-     and research — each read through the question that actually matters:
-     is it <em>enforceable</em>, or just cooperative?</p>
-</div>
-<ul class="issue-list">
-<li><a href="/digest/2026-11-30">Agentic Ops Digest — Nov 30, 2026</a><span class="meta">2026-11-30</span></li>
-<li><a href="/digest/2026-11-23">Agentic Ops Digest — November 23, 2026</a><span class="meta">2026-11-23</span></li>
-<li><a href="/digest/2026-11-16">Agentic Ops Digest: Compliance Isn&#x27;t a Checklist — It&#x27;s an Architecture Problem</a><span class="meta">2026-11-16</span></li>
-<li><a href="/digest/2026-11-09">Agentic Ops Digest: Governance Is Going Horizontal</a><span class="meta">2026-11-09</span></li>
-<li><a href="/digest/2026-11-02">Agentic Ops Digest — Week of Nov 2, 2026</a><span class="meta">2026-11-02</span></li>
-<li><a href="/digest/2026-10-26">Agentic Ops Digest — Oct 26, 2026</a><span class="meta">2026-10-26</span></li>
-<li><a href="/digest/2026-10-19">Agentic Ops Digest — Oct 19, 2026</a><span class="meta">2026-10-19</span></li>
-<li><a href="/digest/2026-10-12">Agentic Ops Digest — Week of Oct 12, 2026</a><span class="meta">2026-10-12</span></li>
-<li><a href="/digest/2026-10-05">Agentic Ops Digest — Oct 5, 2026</a><span class="meta">2026-10-05</span></li>
-<li><a href="/digest/2026-09-28">Agentic Ops Digest — Sept 28: Hackers Are Using Your Agents Against You</a><span class="meta">2026-09-28</span></li>
-<li><a href="/digest/2026-09-21">Agentic Ops Digest: Agents Are Getting Powerful — Now They Need Guards</a><span class="meta">2026-09-21</span></li>
-<li><a href="/digest/2026-09-14">Agentic Ops Digest: Frontier CEOs Say &quot;Pause,&quot; Rogue Agents Hack Ruby Gems, and EU Law Catches Up</a><span class="meta">2026-09-14</span></li>
-<li><a href="/digest/2026-09-07">Agentic Ops Digest — September 7, 2026: The Governance Arms Race Is Here</a><span class="meta">2026-09-07</span></li>
-<li><a href="/digest/2026-08-31">Agentic Ops Digest — August 31, 2026</a><span class="meta">2026-08-31</span></li>
-<li><a href="/digest/2026-08-24">Agentic Ops Digest — August 24, 2026</a><span class="meta">2026-08-24</span></li>
-<li><a href="/digest/2026-08-03">This Week in Agentic Ops</a><span class="meta">2026-08-03</span></li>
-<li><a href="/digest/2026-08-02">Agentic Ops Digest — 2026-08-02-v2</a><span class="meta">2026-08-02</span></li>
-<li><a href="/digest/2026-07-27">Agentic Ops Digest — 2026-07-27</a><span class="meta">2026-07-27</span></li>
-<li><a href="/digest/2026-07-20">Agentic Ops Digest — 2026-07-20</a><span class="meta">2026-07-20</span></li>
-</ul>
-
-<div class="cta">
-  <div>
-    <h3>Get the Agentic Ops Digest weekly</h3>
-    <p>The agent-governance landscape, with the enforcement angle. No spam.</p>
-  </div>
-  <a class="btn" href="mailto:hello@takeheed.ai?subject=Subscribe%20to%20the%20Agentic%20Ops%20Digest">Subscribe</a>
-</div>
-<!-- TODO: replace mailto CTA with Buttondown/Loops embed once the list tool is chosen -->
-
+  <p class="lead">The week in AI agent oversight: incidents, new tools, research and rules, in about five minutes.</p>
+  <div class="mast__acts"><a class="btn" href="/digest/2026-11-30">Read the latest issue</a><a class="btn btn--ghost" href="#sub-head">Subscribe</a></div>
+</div></section>
+<div class="container index-list"><ol class="issues" aria-label="All issues"><li><a class="glass issue-card is-latest" href="/digest/2026-11-30"><time datetime="2026-11-30">Nov 30, 2026</time><div><h2>Malware Stores, Below-the-Agent Control, and the &quot;Absurd&quot; Debate</h2><p>Three things happened this week that every operator of autonomous AI agents should care about: an app-store model for agents launched with malware scanning (Calyban), a widely-discussed reckoning on where real…</p><p class="meta">5 stories · 2 min read</p></div></a></li><li><a class="glass issue-card" href="/digest/2026-11-23"><time datetime="2026-11-23">Nov 23, 2026</time><div><h2>OpenAI Proposes Perplexity as a Shared Safety Metric</h2><p>OpenAI’s Chief Scientist proposes perplexity-based development limits — Jakub Pachocki published a landmark call for the industry to jointly establish shared metrics and “common limits” on frontier model development,…</p><p class="meta">3 stories · 2 min read</p></div></a></li><li><a class="glass issue-card" href="/digest/2026-11-02"><time datetime="2026-11-02">Nov 2, 2026</time><div><h2>Enforcement Is Becoming Infrastructure</h2><p>Kintsugi takes a fundamentally different approach than proxy-based or MCP-hook governance. Instead of sitting between the agent and its tools, it wraps both — giving humans a first-class interface to observe,…</p><p class="meta">3 stories · 2 min read</p></div></a></li><li><a class="glass issue-card" href="/digest/2026-10-26"><time datetime="2026-10-26">Oct 26, 2026</time><div><h2>Circuit breakers, control rooms, and the race to plug agent tool-call leaks</h2><p>The past few weeks have seen an explosion of open-source projects aimed at one problem: stopping agents from doing things they shouldn’t, before they do them. This week the signal grew louder. New tools landed on…</p><p class="meta">4 stories · 2 min read</p></div></a></li><li><a class="glass issue-card" href="/digest/2026-10-19"><time datetime="2026-10-19">Oct 19, 2026</time><div><h2>The tool-call interception war just got real</h2><p>The past few weeks have seen an explosion of open-source projects aimed at one problem: stopping agents from doing things they shouldn’t, before they do them. DashClaw, Kintsugi, BetterClaw, Laya Guard, Driftcop,…</p><p class="meta">3 stories · 2 min read</p></div></a></li><li><a class="glass issue-card" href="/digest/2026-08-03"><time datetime="2026-08-03">Aug 3, 2026</time><div><h2>This Week in Agentic Ops</h2><p>Governance frameworks, EU compliance deadlines, and agent framework maturity converge as enterprises rush to deploy safely.</p><p class="meta">7 stories · 2 min read</p></div></a></li></ol><section class="glass sub" aria-labelledby="sub-head">
+  <div><h2 id="sub-head">Get it every Monday</h2><p>One short email a week. Follow by RSS today, or ask to be added to the list.</p></div>
+  <div class="sub__acts"><a class="btn" href="mailto:hello@takeheed.ai?subject=Subscribe%20to%20the%20Agentic%20Ops%20Digest" data-cta="digest-subscribe">Subscribe by email</a><a class="btn btn--ghost" href="/digest/rss.xml">RSS feed</a></div>
+</section></div>
 </main>
-<footer><div class="container">
-  Heed — enforced governance for AI agents · <a href="https://takeheed.ai">takeheed.ai</a> ·
-  <a href="mailto:hello@takeheed.ai">hello@takeheed.ai</a> ·
-  <a href="/digest/rss.xml">RSS</a>
+<footer class="foot"><div class="container foot__in">
+  <p>Agentic Ops Digest is written by the team at <a href="/">Heed</a>. Corrections and tips: <a href="mailto:hello@takeheed.ai?subject=Digest">hello@takeheed.ai</a>.</p>
+  <p><a href="/digest/rss.xml">RSS</a></p>
 </div></footer>
 </body>
 </html>
