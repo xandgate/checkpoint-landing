@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXQ278R83J"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-PXQ278R83J');</script>
-<title>Heed: see every agent's route, fix wrong turns, keep signed proof</title>
-<meta name="description" content="Heed turns your AI agents' tool calls into a living transit map. Spot wrong turns and what they cost, fix them with a backtested rule at the station, and keep signed, verifiable proof of every human sign-off.">
-<meta property="og:title" content="Heed: every agent run, on one map">
-<meta property="og:description" content="See how your agents actually work. Fix wrong turns at the station. Keep signed proof of every human sign-off.">
+<title>Heed: find the rules your AI agents can break</title>
+<meta name="description" content="Heed tests whether your AI agents' rules actually hold. It checks every action against your rules, tries to break each one on purpose, and gives you signed evidence of what held, wherever the control is enforced.">
+<meta property="og:title" content="Heed: find the rules your AI agents can break">
+<meta property="og:description" content="Find out which of your agents' rules are enforced and which are only written down. We try to break every rule and sign the results.">
 <meta property="og:url" content="https://takeheed.ai">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://takeheed.ai/photos/og.png">
@@ -49,13 +49,13 @@
   </div>
   <div class="container hero__grid">
     <div class="hero__text">
-      <h1 id="hero-head">Every agent run, on one map.</h1>
-      <p class="lead">See how your agents really work and what it costs. Fix wrong turns at the station. Keep signed proof of every human sign-off.</p>
+      <h1 id="hero-head">Find the rules your agents can break.</h1>
+      <p class="lead">Heed checks every agent action against your rules, tries to break each one on purpose, and hands you signed evidence of what held.</p>
       <div class="hero__acts">
         <a class="btn" href="/demo" data-cta="hero-demo">Explore the live demo</a>
-        <a class="btn btn--fog" href="https://calendar.app.google/9hVQHsX9qZZjefzV7" target="_blank" rel="noopener" data-cta="hero-call">Book a call</a>
+        <a class="btn btn--fog" href="https://calendar.app.google/9hVQHsX9qZZjefzV7" target="_blank" rel="noopener" data-cta="hero-call">Book an assessment</a>
       </div>
-      <p class="hero__fine">Built on the Heed plugin for Claude Code, Cursor, Codex and Hermes.</p>
+      <p class="hero__fine">Starts from the logs and traces your agents already keep, inside your own environment.</p>
     </div>
 
     <div class="glass run tmap" aria-label="A transit map of support agents in November, sample: refunds, escalations, store credit and a policy-research sub-agent. The Issue refund station has 14 flagged runs.">
@@ -64,7 +64,7 @@
           <p class="run__title">Support agents, November</p>
           <p class="run__meta"><span class="num">9,183</span> runs · est. <span class="num">$4,210</span></p>
         </div>
-        <p class="chip"><span class="chip__dot" aria-hidden="true"></span><span class="num">1</span> rule to review</p>
+        <p class="chip"><span class="chip__dot" aria-hidden="true"></span><span class="num">1</span> control gap</p>
       </div>
       <svg class="tmap__svg" viewBox="0 0 560 270" aria-hidden="true">
         <defs>
@@ -98,7 +98,7 @@
       </div>
       <a class="run__flag" href="#how">
         <span class="run__flag-dot" aria-hidden="true"></span>
-        <span>14 refunds outside the 30-day window. A rule caught all 14 in backtest.</span>
+        <span>14 refunds broke the 30-day rule. It was in the policy, but nothing enforced it.</span>
         <span class="run__flag-go">Review</span>
       </a>
     </div>
@@ -108,13 +108,13 @@
 <section class="sec tour" id="how" aria-labelledby="tour-head">
   <div class="container tour__grid">
     <div class="tour__text">
-      <h2 id="tour-head">From map, to rule, to proof.</h2>
-      <p class="lead">Observability tools tell you what happened. Heed helps you change what happens next, and shows who approved it.</p>
+      <h2 id="tour-head">Written down is not enforced.</h2>
+      <p class="lead">Most teams have rules for their agents. Few can show which ones hold. Heed asks three questions of every rule: does the check run, does it cover what the agent does, and does it hold when someone tries to break it?</p>
       <div class="tabs" role="tablist" aria-label="How Heed works" data-tabs>
-        <button class="tab" role="tab" type="button" id="t-map" aria-selected="true" aria-controls="p-map"><span class="tab__name">See the map</span><span class="tab__line"><span>Every run is a train and every action a station. The common kinds of work show up as lines, with a plain summary on top.</span></span></button>
-        <button class="tab" role="tab" type="button" id="t-flag" aria-selected="false" aria-controls="p-flag" tabindex="-1"><span class="tab__name">Flag a wrong turn</span><span class="tab__line"><span>Mark a station whose moves look wrong. Heed traces where those trains came from.</span></span></button>
-        <button class="tab" role="tab" type="button" id="t-rule" aria-selected="false" aria-controls="p-rule" tabindex="-1"><span class="tab__name">Fix it at the station</span><span class="tab__line"><span>Write a small rule, replay last month through it, then turn it on. It runs before the action, every time.</span></span></button>
-        <button class="tab" role="tab" type="button" id="t-proof" aria-selected="false" aria-controls="p-proof" tabindex="-1"><span class="tab__name">Keep signed proof</span><span class="tab__line"><span>Every human sign-off becomes a signed, chained receipt that anyone can check without trusting us.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-map" aria-selected="true" aria-controls="p-map"><span class="tab__name">Map what agents do</span><span class="tab__line"><span>Every run is a train and every action a station, split by what your rules care about: which records, how much, and to whom.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-flag" aria-selected="false" aria-controls="p-flag" tabindex="-1"><span class="tab__name">Find the gaps</span><span class="tab__line"><span>Actions where the check never ran, actions no rule covers, and actions that got past a rule anyway.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-rule" aria-selected="false" aria-controls="p-rule" tabindex="-1"><span class="tab__name">Try to break every rule</span><span class="tab__line"><span>Drills attempt each violation on purpose and record whether it held. Test a fix against last month before you ship it.</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-proof" aria-selected="false" aria-controls="p-proof" tabindex="-1"><span class="tab__name">Hand over the evidence</span><span class="tab__line"><span>Every assessment, drill and human sign-off becomes a signed record anyone can check without trusting us.</span></span></button>
       </div>
     </div>
 
@@ -126,7 +126,7 @@
           <ul>
             <li>Most of it was refund work: <span class="num">41%</span> of runs, <span class="num">$0.38</span> each.</li>
             <li>The policy-research sub-agent is the costliest stop, at <span class="num">$1.20</span> a run.</li>
-            <li class="is-bad">Trouble spot: <b>Issue refund</b> paid <span class="num">14</span> refunds outside the 30-day window.</li>
+            <li class="is-bad">Gap: <b>Issue refund</b> paid <span class="num">14</span> refunds outside the 30-day window. The rule was in the policy; no check ran.</li>
             <li class="is-bad"><span class="num">11</span> of the <span class="num">14</span> came through the sub-agent, which called them “probably fine”.</li>
           </ul>
         </div>
@@ -185,8 +185,8 @@
 <section class="sec mornings" id="proof" aria-labelledby="proof-head">
   <div class="container">
     <div class="sec__head">
-      <h2 id="proof-head">Proof that travels.</h2>
-      <p class="lead">Logs kept by the system that ran the agent don’t prove much. Heed keeps an independent record your auditor, insurer and CFO can rely on.</p>
+      <h2 id="proof-head">Evidence your auditor can check.</h2>
+      <p class="lead">A policy document doesn’t prove a control works, and neither do logs kept by the system that ran the agent. Heed tests the control and signs the result, for your auditor, your customers’ security reviews and your board.</p>
     </div>
     <div class="wells">
       <figure class="well">
@@ -219,7 +219,7 @@
   <div class="container">
     <div class="sec__head">
       <h2 id="month-head">November, run by run.</h2>
-      <p class="lead">Rules held <span class="num">10</span> runs before they did damage. People signed off on <span class="num">412</span> more.</p>
+      <p class="lead">Once a rule is enforced, Heed keeps testing it. Rules held <span class="num">10</span> runs before they did damage. People signed off on <span class="num">412</span> more.</p>
     </div>
     <div class="month__stage"><div class="glass strip" role="img" aria-label="Runs each day in November, sample: around 340 to 420 on weekdays, fewer at weekends, with rules holding runs on the 6th, 12th, 19th and 25th">
       <span class="night" style="--h:35%" data-tip="1 November: 149 runs"><i></i><b class="num">1</b></span>
@@ -265,14 +265,14 @@
 <section class="sec surfaces" id="plans" aria-labelledby="plans-head">
   <div class="container">
     <div class="sec__head">
-      <h2 id="plans-head">Start on your own laptop.</h2>
-      <p class="lead">The map is free. You pay when you enforce rules and need proof.</p>
+      <h2 id="plans-head">Start with an assessment.</h2>
+      <p class="lead">The map is free. An assessment tells you which rules hold. A subscription keeps testing them.</p>
     </div>
     <ul class="surf">
-      <li><span class="surf__name">Free</span><span class="surf__how">The Line Map on your own agent logs, with cost estimates. Runs locally.</span></li>
-      <li><span class="surf__name">Team</span><span class="surf__how">Shared maps, cost by team, flags, and rules you can backtest.</span></li>
-      <li><span class="surf__name">Business</span><span class="surf__how">Rules enforced before the action, approvals with SSO, signed receipts.</span></li>
-      <li><span class="surf__name">Enterprise</span><span class="surf__how">Evidence packs for the EU AI Act and ISO 42001, two-person approval, self-hosting.</span></li>
+      <li><span class="surf__name">Free</span><span class="surf__how">heed-map on your own agent logs: every risky action that ran with no rule. Runs locally.</span></li>
+      <li><span class="surf__name">Assessment</span><span class="surf__how">Two to three weeks on one AI system: rules mapped, gaps found, drills run, a signed report.</span></li>
+      <li><span class="surf__name">Business</span><span class="surf__how">Continuous control testing: checks on new traces nightly, drills on every release, monthly evidence.</span></li>
+      <li><span class="surf__name">Enterprise</span><span class="surf__how">Rules enforced before the action, approvals with SSO, self-hosting, evidence for the EU AI Act and ISO 42001.</span></li>
     </ul>
   </div>
 </section>
@@ -285,8 +285,8 @@
     <div class="close-band__scrim" aria-hidden="true"></div>
     <div class="container close-band__in">
       <div class="glass book">
-        <h2 id="book-head">See your own agents’ map.</h2>
-        <p class="lead">We’re onboarding a few teams that run agents in production. Bring a week of logs, and we’ll show you the map, the wrong turns and what they cost.</p>
+        <h2 id="book-head">Find out which rules hold.</h2>
+        <p class="lead">We’re running control gap assessments for a few teams with agents in production. Bring one system and its traces. We’ll show you which rules run, which don’t, and what gets through.</p>
         <div class="acts-row">
           <a class="btn book__btn" href="https://calendar.app.google/9hVQHsX9qZZjefzV7" target="_blank" rel="noopener" data-cta="footer-call">Book a 15-minute call</a>
           <a class="btn btn--ghost book__btn" href="/demo" data-cta="footer-demo">Explore the demo</a>
